@@ -1,5 +1,5 @@
 {
-  "_说明": "喜鹊（户外，完整版）。所有事实文字照 2026-11-30 的研究资料包（来源：奥赛博物馆官方作品页、Artnet News 等，见 sources）。几何按原画透视估算：眼睛约 1.6 米，视平线在画面上方约 40%（远处的平原和树比眼睛高），镜头 40°。门离画家约 7.8 米、高约 1.4 米，喜鹊在门的上横木上（约 1.35 米高）；门右边的篱笆约 7.2 米远、约 1 米高；篱笆后面是房子（约 20 米）和树；最远处是一块挡板，接住原画上半部分。",
+  "_说明": "喜鹊（户外，完整版）。所有事实文字照 2026-11-30 的研究资料包（首屏一句话和卡片1按 Tia 2026-11-30 的修改；hook 来源：奥赛官网作品页）（来源：奥赛博物馆官方作品页、Artnet News 等，见 sources）。几何按原画透视估算：眼睛约 1.6 米，视平线在画面上方约 40%（远处的平原和树比眼睛高），镜头 40°。门离画家约 7.8 米、高约 1.4 米，喜鹊在门的上横木上（约 1.35 米高）；门右边的篱笆约 7.2 米远、约 1 米高；篱笆后面是房子（约 20 米）和树；最远处是一块挡板，接住原画上半部分。",
   "id": "the-magpie",
   "variant": "outdoor",
   "lighting": {
@@ -54,8 +54,8 @@
     }
   },
   "hook": {
-    "zh": "门上停着一只喜鹊——这片白茫茫的雪地里，最黑的就是它。",
-    "en": "A magpie sits on the gate – the darkest spot in this whole field of snow."
+    "zh": "门上的喜鹊，像五线谱上的一个音符。",
+    "en": "The magpie sits on the gate like a note on a musical stave."
   },
   "enter": {
     "zh": "走进画里",
@@ -347,8 +347,8 @@
         "en": "The magpie on the gate"
       },
       "text": {
-        "zh": "整幅画几乎都是白色和淡蓝，只有门上这只喜鹊是黑的。莫奈用它给画起了名字。",
-        "en": "Almost everything here is white and pale blue; only the magpie on the gate is dark. Monet named the painting after it."
+        "zh": "在一片白色和淡蓝里，门上这只黑白的喜鹊格外显眼。莫奈用它给画起了名字。",
+        "en": "Among all the white and pale blue, the black-and-white magpie on the gate stands out. Monet named the painting after it."
       }
     },
     "shadows": {
