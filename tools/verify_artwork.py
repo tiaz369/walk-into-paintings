@@ -110,7 +110,8 @@ def check_static(sid, root, report, today=None):
     sdir = os.path.dirname(path)
 
     # ---- 2.2 / I1：数据格式 ----
-    miss = [k for k in REGISTRY_KEYS if not meta.get(k)]
+    miss = [k for k in REGISTRY_KEYS if not meta.get(k) and not (k == 'themes' and meta.get(k) == [])]
+    if meta.get('themes') == []: report.warn('2.2', '登记表 themes 是空的（现有主题里没有合适的；新主题要 Tia 同意）')
     report.fail('2.2', f'登记表缺少 {", ".join(miss)}') if miss else report.ok('2.2', '登记表字段齐全')
     miss = [k for k in SCENE_KEYS if k not in S and not (k == 'exclusive' and S.get('compare'))]   # 独家发现也可以写成 compare
     report.fail('I1', f'scene.json 缺少 {", ".join(miss)}') if miss else report.ok('I1', 'scene.json 骨架字段齐全')

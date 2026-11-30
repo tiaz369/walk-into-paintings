@@ -11,13 +11,14 @@
     }
   },
   "links": {
-    "_说明": "与其他场景的衔接（一览）。和《干草堆（夏末）》互相链接（结尾；独家发现里也有“走进夏末那一幅”）；和《鲁昂大教堂》《圣拉扎尔火车站》（莫奈的系列画）。",
+    "_说明": "与其他场景的衔接（一览）。和《干草堆（夏末）》互相链接（结尾；独家发现里也有“走进夏末那一幅”）；和《鲁昂大教堂》《圣拉扎尔火车站》（莫奈的系列画）。 和《喜鹊》互相链接（两幅雪景）。",
     "doors": [],
     "cards": [],
     "end": [
       "stacks-of-wheat",
       "rouen-cathedral",
-      "gare-saint-lazare"
+      "gare-saint-lazare",
+      "the-magpie"
     ]
   },
   "painting": {
@@ -337,6 +338,14 @@
         "label": {
           "zh": "系列画，从车站开始",
           "en": "Series painting began at the station"
+        }
+      },
+      {
+        "scene": "the-magpie",
+        "href": "../the-magpie/",
+        "label": {
+          "zh": "另一片雪地：莫奈的《喜鹊》",
+          "en": "Another snowfield: Monet's The Magpie"
         }
       }
     ]

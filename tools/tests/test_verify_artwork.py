@@ -119,6 +119,16 @@ class BrokenSamples(unittest.TestCase):
         self.fx.edit_meta(lambda m: m.pop('artworkUrl'))
         self.assertTrue(rows(self.fx.run(), 'FAIL', '2.2'))
 
+    def test_empty_themes_warns(self):
+        self.fx.edit_meta(lambda m: m.update(themes=[]))
+        rep = self.fx.run()
+        self.assertFalse(rows(rep, 'FAIL', '2.2'), rep.text())
+        self.assertTrue(rows(rep, 'WARN', '2.2'))
+
+    def test_missing_themes_fails(self):
+        self.fx.edit_meta(lambda m: m.pop('themes'))
+        self.assertTrue(rows(self.fx.run(), 'FAIL', '2.2'))
+
     def test_two_acts(self):
         self.fx.edit_scene(lambda S: S['ending']['acts'].pop())
         self.assertTrue(rows(self.fx.run(), 'FAIL', 'I1'))
