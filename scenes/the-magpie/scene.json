@@ -1,0 +1,682 @@
+{
+  "_说明": "喜鹊（户外，完整版）。所有事实文字照 2026-11-30 的研究资料包（来源：奥赛博物馆官方作品页、Artnet News 等，见 sources）。几何按原画透视估算：眼睛约 1.6 米，视平线在画面上方约 40%（远处的平原和树比眼睛高），镜头 40°。门离画家约 7.8 米、高约 1.4 米，喜鹊在门的上横木上（约 1.35 米高）；门右边的篱笆约 7.2 米远、约 1 米高；篱笆后面是房子（约 20 米）和树；最远处是一块挡板，接住原画上半部分。",
+  "id": "the-magpie",
+  "variant": "outdoor",
+  "lighting": {
+    "_说明": "光线设定（不在页面上显示）",
+    "type": "winter-sun",
+    "label": {
+      "zh": "冬天的阳光，雪地上的蓝影子",
+      "en": "Winter sunlight and blue shadows on the snow"
+    }
+  },
+  "links": {
+    "_说明": "与其他场景的衔接（一览）。和《干草堆（日落，雪景）》互相链接（两幅雪景）；结尾还有《日出·印象》《撑阳伞的女人》。",
+    "doors": [],
+    "cards": [],
+    "end": [
+      "stacks-sunset-snow",
+      "impression-sunrise",
+      "woman-parasol"
+    ]
+  },
+  "painting": {
+    "image": "images/the-magpie.jpg",
+    "width": 1800,
+    "height": 1221,
+    "alt": {
+      "zh": "莫奈《喜鹊》1868–1869，巴黎奥赛博物馆",
+      "en": "Claude Monet, The Magpie, 1868–1869, Musée d'Orsay, Paris"
+    }
+  },
+  "projection": true,
+  "label": {
+    "_说明": "展签：画名、画家、年份、收藏地",
+    "title": {
+      "zh": "喜鹊",
+      "en": "The Magpie"
+    },
+    "artist": {
+      "zh": "莫奈",
+      "en": "Claude Monet"
+    },
+    "date": {
+      "zh": "1868–1869年",
+      "en": "1868–1869"
+    },
+    "museum": {
+      "zh": "巴黎奥赛博物馆",
+      "en": "Musée d'Orsay, Paris"
+    },
+    "source": {
+      "zh": "Wikimedia Commons，公有领域（PD-Art）",
+      "en": "Wikimedia Commons, public domain (PD-Art)"
+    }
+  },
+  "hook": {
+    "zh": "门上停着一只喜鹊——这片白茫茫的雪地里，最黑的就是它。",
+    "en": "A magpie sits on the gate – the darkest spot in this whole field of snow."
+  },
+  "enter": {
+    "zh": "走进画里",
+    "en": "Step into the painting"
+  },
+  "hint": {
+    "zh": "电脑：WASD 走动，拖动鼠标转视角<br>手机：左下摇杆走动，拖动屏幕转视角<br>点一下门上的喜鹊、雪地、篱笆、房子和树看介绍 · 点“把影子换成灰色”看看 · 地上发光的圆点 = 莫奈的视角",
+    "en": "Desktop: WASD to walk, drag to look around<br>Phone: joystick to walk, drag to look around<br>Tap the magpie on the gate, the snow, the fence, the house and the trees to learn more · Tap “Turn the shadows grey” · The glowing circle = Monet's viewpoint"
+  },
+  "viewpoint": {
+    "_说明": "画家视角：按原画估算（门、篱笆、房子对齐原画）。",
+    "x": 0,
+    "z": 0,
+    "eye": 1.6,
+    "yaw": 0,
+    "pitch": -0.0727,
+    "fov": 40,
+    "text": {
+      "zh": "从这里看，就是画里的样子。",
+      "en": "From here, you see what the painting sees."
+    }
+  },
+  "ambience": "snow-field",
+  "colors": {
+    "line": "#2a2e3a",
+    "field": "#e8e6ee",
+    "ground": "#e4e2ec",
+    "sky": "#dcdee6",
+    "snow": "#eeeef2",
+    "wood": "#6a5a4a",
+    "fence": "#8a8aa0",
+    "house": "#c8b49a",
+    "roof": "#c8ccd8",
+    "trees": "#a8a8b8",
+    "leaves": "#d8d8e2",
+    "trunk": "#5a5048",
+    "magpie": "#1a1a22",
+    "haze": "#d4d8e2"
+  },
+  "room": {
+    "_说明": "户外：ground 是雪地，bounds 是可以走动的范围（米，[x最小, x最大, z最小, z最大]）：可以一直走到门前看喜鹊。",
+    "kind": "outdoor",
+    "ground": [
+      -60,
+      60,
+      -90,
+      30
+    ],
+    "bounds": [
+      -6,
+      6,
+      -7,
+      4
+    ],
+    "groundCard": "shadows",
+    "skyCard": "outdoors",
+    "skyRadius": 150,
+    "walkSpeed": 0.8
+  },
+  "objects": [
+    {
+      "type": "surface",
+      "card": "shadows",
+      "_": "雪地（原画投影上去）",
+      "pts": [
+        [
+          -40,
+          0.01,
+          10
+        ],
+        [
+          -40,
+          0.01,
+          -70
+        ],
+        [
+          40,
+          0.01,
+          -70
+        ],
+        [
+          40,
+          0.01,
+          10
+        ]
+      ],
+      "color": "field"
+    },
+    {
+      "type": "boxes",
+      "card": "magpie",
+      "x": -2.66,
+      "z": -7.78,
+      "_": "木门：两根门柱和几根横木",
+      "boxes": [
+        [
+          0.1,
+          1.5,
+          0.1,
+          "wood",
+          -0.59,
+          0.75,
+          0
+        ],
+        [
+          0.1,
+          1.5,
+          0.1,
+          "wood",
+          0.59,
+          0.75,
+          0
+        ],
+        [
+          1.18,
+          0.06,
+          0.05,
+          "wood",
+          0,
+          1.38,
+          0
+        ],
+        [
+          1.18,
+          0.05,
+          0.05,
+          "wood",
+          0,
+          1.0,
+          0
+        ],
+        [
+          1.18,
+          0.05,
+          0.05,
+          "wood",
+          0,
+          0.62,
+          0
+        ],
+        [
+          1.18,
+          0.05,
+          0.05,
+          "wood",
+          0,
+          0.25,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "magpie",
+      "x": -2.46,
+      "z": -7.78,
+      "_": "喜鹊（停在门的上横木上）",
+      "boxes": [
+        [
+          0.2,
+          0.13,
+          0.08,
+          "magpie",
+          0,
+          1.47,
+          0
+        ],
+        [
+          0.08,
+          0.08,
+          0.07,
+          "magpie",
+          0.1,
+          1.55,
+          0
+        ],
+        [
+          0.16,
+          0.03,
+          0.04,
+          "magpie",
+          -0.16,
+          1.45,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "sauces",
+      "x": 2.3,
+      "z": -7.25,
+      "_": "门右边盖着雪的篱笆（一直到画面右边）",
+      "boxes": [
+        [
+          8.4,
+          0.97,
+          0.6,
+          "fence",
+          0,
+          0.48,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "winter",
+      "x": -5.0,
+      "z": -7.78,
+      "_": "门左边的雪堆和矮篱笆",
+      "boxes": [
+        [
+          3.4,
+          1.3,
+          1.2,
+          "snow",
+          0,
+          0.65,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "building",
+      "card": "salon",
+      "_": "篱笆后面盖着雪的房子",
+      "x": 3.6,
+      "z": -18,
+      "w": 9.4,
+      "h": 2.9,
+      "d": 6,
+      "color": "house",
+      "roof": "roof"
+    },
+    {
+      "type": "tree",
+      "card": "winter",
+      "_": "右边的大树",
+      "x": 5.2,
+      "z": -14,
+      "h": 5.6,
+      "r": 2.2,
+      "color": "leaves"
+    },
+    {
+      "type": "tree",
+      "card": "winter",
+      "_": "房子左边的树",
+      "x": 0.6,
+      "z": -16,
+      "h": 5.0,
+      "r": 1.6,
+      "color": "leaves"
+    },
+    {
+      "type": "tree",
+      "card": "winter",
+      "_": "左边的树",
+      "x": -5.6,
+      "z": -12,
+      "h": 5.0,
+      "r": 1.4,
+      "color": "leaves"
+    },
+    {
+      "type": "boxes",
+      "card": "outdoors",
+      "x": 0,
+      "z": -60,
+      "_": "最远处的挡板：接住原画上半部分（远处的平原、树和天空）",
+      "boxes": [
+        [
+          80,
+          22,
+          1,
+          "haze",
+          0,
+          11,
+          0
+        ]
+      ]
+    }
+  ],
+  "cards": {
+    "magpie": {
+      "title": {
+        "zh": "门上的喜鹊",
+        "en": "The magpie on the gate"
+      },
+      "text": {
+        "zh": "整幅画几乎都是白色和淡蓝，只有门上这只喜鹊是黑的。莫奈用它给画起了名字。",
+        "en": "Almost everything here is white and pale blue; only the magpie on the gate is dark. Monet named the painting after it."
+      }
+    },
+    "shadows": {
+      "title": {
+        "zh": "蓝色的影子",
+        "en": "Blue shadows"
+      },
+      "text": {
+        "zh": "雪地上的影子不是灰色或黑色，而是淡淡的蓝。莫奈画的可能是他眼睛真正看到的颜色。",
+        "en": "The shadows on the snow are not grey or black but a soft blue. Monet was perhaps painting the colour his eyes really saw."
+      }
+    },
+    "outdoors": {
+      "title": {
+        "zh": "在雪里画",
+        "en": "Painted out in the snow"
+      },
+      "text": {
+        "zh": "这幅画是 1868–1869 年冬天在诺曼底的埃特勒塔附近画的，莫奈是在户外对着雪景画的。",
+        "en": "Monet painted this near Étretat in Normandy in the winter of 1868–69, working outdoors in front of the snow."
+      }
+    },
+    "salon": {
+      "title": {
+        "zh": "被拒绝了",
+        "en": "Turned down"
+      },
+      "text": {
+        "zh": "1869 年，巴黎沙龙的评审拒绝了这幅画。他们可能觉得它太新、太大胆。",
+        "en": "In 1869 the jury of the Paris Salon rejected this painting. They perhaps found it too new and too bold."
+      }
+    },
+    "sauces": {
+      "title": {
+        "zh": "“沥青酱汁”",
+        "en": "“Tarry sauces”"
+      },
+      "text": {
+        "zh": "评论家费内翁说，当时的观众看惯了美术学院那种又暗又重的画，像吃惯了“沥青一样的酱汁”，所以被这么明亮的画吓了一跳。",
+        "en": "The critic Félix Fénéon said viewers were used to the dark paintings of the art schools – “tarry sauces” – so a picture this pale came as a shock."
+      }
+    },
+    "winter": {
+      "title": {
+        "zh": "冬天更迷人",
+        "en": "More charming in winter"
+      },
+      "text": {
+        "zh": "那年冬天，莫奈写信给画家朋友巴齐耶，说这里的乡下也许冬天比夏天还要迷人。",
+        "en": "That winter Monet wrote to his painter friend Bazille that the countryside was perhaps even more charming in winter than in summer."
+      }
+    }
+  },
+  "ending": {
+    "unlockAfter": 3,
+    "acts": [
+      {
+        "image": "images/the-magpie.jpg",
+        "alt": {
+          "zh": "莫奈《喜鹊》1868–1869，巴黎奥赛博物馆",
+          "en": "Claude Monet, The Magpie, 1868–1869, Musée d'Orsay, Paris"
+        },
+        "caption": {
+          "zh": "1868–1869年间 · 巴黎奥赛博物馆",
+          "en": "Between 1868 and 1869 · Musée d'Orsay, Paris"
+        },
+        "kicker": "ACT I",
+        "title": {
+          "zh": "第一幕 · 雪里的画布",
+          "en": "A canvas in the snow"
+        },
+        "text": {
+          "zh": "1868 年冬天，二十八岁的莫奈来到诺曼底海边的埃特勒塔。下雪了，他把画布搬到户外，在雪地里画画。",
+          "en": "In the winter of 1868, Monet, then 28, came to Étretat on the Normandy coast. When the snow fell, he carried his canvas outside and painted in the snow."
+        }
+      },
+      {
+        "kicker": "ACT II",
+        "title": {
+          "zh": "第二幕 · 奶白和淡蓝",
+          "en": "Creamy white and pale blue"
+        },
+        "text": {
+          "zh": "他没有把雪画成一片死白，也没有把影子画成灰黑。他画了阳光下的奶白、影子里的淡蓝，还有门上一只小小的喜鹊。",
+          "en": "He did not paint the snow as flat white or the shadows as grey-black. He painted creamy white in the sun, pale blue in the shade, and one small magpie on the gate."
+        }
+      },
+      {
+        "kicker": "ACT III",
+        "title": {
+          "zh": "第三幕 · 一百多年后",
+          "en": "More than a century later"
+        },
+        "text": {
+          "zh": "1869 年，沙龙拒绝了这幅画。一百多年后，1984 年，法国国家博物馆把它买了下来，今天它挂在巴黎奥赛博物馆。",
+          "en": "In 1869 the Salon rejected it. More than a century later, in 1984, the French national museums bought it, and today it hangs in the Musée d'Orsay in Paris."
+        }
+      }
+    ],
+    "final": {
+      "zh": "雪地里最安静的那一点黑，让整片白都亮了起来。",
+      "en": "One quiet dark spot in the snow makes all the white shine."
+    },
+    "versions": [],
+    "museums": [
+      "orsay"
+    ],
+    "exit": [
+      {
+        "scene": "stacks-sunset-snow",
+        "href": "../stacks-sunset-snow/",
+        "label": {
+          "zh": "另一片雪地：莫奈的干草堆",
+          "en": "Another snowfield: Monet's stacks of wheat"
+        }
+      },
+      {
+        "scene": "impression-sunrise",
+        "href": "../impression-sunrise/",
+        "label": {
+          "zh": "莫奈的另一幅：日出·印象",
+          "en": "Monet's Impression, Sunrise"
+        }
+      },
+      {
+        "scene": "woman-parasol",
+        "href": "../woman-parasol/",
+        "label": {
+          "zh": "莫奈的另一幅：撑阳伞的女人",
+          "en": "Monet's Woman with a Parasol"
+        }
+      }
+    ]
+  },
+  "record": {
+    "_说明": "作品档案表：按奥赛博物馆官方作品页（2026-11-30 研究资料包）。",
+    "artist": {
+      "zh": "克劳德·莫奈（1840–1926）",
+      "en": "Claude Monet (1840–1926)"
+    },
+    "title": {
+      "zh": "喜鹊",
+      "en": "The Magpie (La Pie)"
+    },
+    "date": {
+      "zh": "1868–1869年间",
+      "en": "between 1868 and 1869"
+    },
+    "medium": {
+      "zh": "布面油画",
+      "en": "Oil on canvas"
+    },
+    "dimensions": {
+      "zh": "89 × 130 厘米",
+      "en": "89 × 130 cm"
+    },
+    "collection": {
+      "zh": "巴黎奥赛博物馆（1984年购入，RF 1984 164）",
+      "en": "Musée d'Orsay, Paris (purchased 1984, RF 1984 164)"
+    },
+    "url": "https://www.musee-orsay.fr/fr/oeuvres/la-pie-715"
+  },
+  "zoom": {
+    "image": "images/the-magpie.jpg"
+  },
+  "reading": {
+    "items": [
+      {
+        "title": {
+          "zh": "奥赛博物馆：喜鹊（法文作品页）",
+          "en": "Musée d'Orsay: La Pie (French)"
+        },
+        "url": "https://www.musee-orsay.fr/fr/oeuvres/la-pie-715"
+      },
+      {
+        "title": {
+          "zh": "奥赛博物馆：喜鹊（英文作品页）",
+          "en": "Musée d'Orsay: La Pie (English)"
+        },
+        "url": "https://www.musee-orsay.fr/en/artworks/la-pie-715"
+      },
+      {
+        "title": {
+          "zh": "巴黎市：奥赛的莫奈路线“Je passe ma vie à peindre”",
+          "en": "Paris.fr: “Je passe ma vie à peindre”, a Monet route at the Orsay"
+        },
+        "url": "https://www.paris.fr/evenements/je-passe-ma-vie-a-peindre-un-parcours-claude-monet-en-galerie-impressionniste-117931"
+      },
+      {
+        "title": {
+          "zh": "Artnet News：关于《喜鹊》的三个事实",
+          "en": "Artnet News: 3 surprising facts about *The Magpie*"
+        },
+        "url": "https://news.artnet.com/art-world/monet-the-magpie-three-facts-2399720"
+      }
+    ]
+  },
+  "audioGuide": {
+    "_说明": "语音导览：录音放进 audio/（guide-zh.mp3、guide-en.mp3）。没有录音时按钮不显示。transcript 先用三幕原文。",
+    "zh": "",
+    "en": "",
+    "transcript": [
+      {
+        "title": {
+          "zh": "第一幕 · 雪里的画布",
+          "en": "A canvas in the snow"
+        },
+        "text": {
+          "zh": "1868 年冬天，二十八岁的莫奈来到诺曼底海边的埃特勒塔。下雪了，他把画布搬到户外，在雪地里画画。",
+          "en": "In the winter of 1868, Monet, then 28, came to Étretat on the Normandy coast. When the snow fell, he carried his canvas outside and painted in the snow."
+        }
+      },
+      {
+        "title": {
+          "zh": "第二幕 · 奶白和淡蓝",
+          "en": "Creamy white and pale blue"
+        },
+        "text": {
+          "zh": "他没有把雪画成一片死白，也没有把影子画成灰黑。他画了阳光下的奶白、影子里的淡蓝，还有门上一只小小的喜鹊。",
+          "en": "He did not paint the snow as flat white or the shadows as grey-black. He painted creamy white in the sun, pale blue in the shade, and one small magpie on the gate."
+        }
+      },
+      {
+        "title": {
+          "zh": "第三幕 · 一百多年后",
+          "en": "More than a century later"
+        },
+        "text": {
+          "zh": "1869 年，沙龙拒绝了这幅画。一百多年后，1984 年，法国国家博物馆把它买了下来，今天它挂在巴黎奥赛博物馆。",
+          "en": "In 1869 the Salon rejected it. More than a century later, in 1984, the French national museums bought it, and today it hangs in the Musée d'Orsay in Paris."
+        }
+      }
+    ]
+  },
+  "exclusive": {
+    "_说明": "独家发现“如果影子是灰色的”：开关打开后，投影的原画慢慢换成 images/the-magpie-grey-shadows.jpg（只把雪地上偏蓝的影子换成灰色，天空、树和喜鹊不变，用 tools 里的方法从原画做出来），关上恢复原画。改变了原画的样子，所以显示“这是示意”。",
+    "type": "toggles",
+    "label": {
+      "zh": "把影子换成灰色",
+      "en": "Turn the shadows grey"
+    },
+    "toggles": [
+      {
+        "id": "grey",
+        "label": {
+          "zh": "把影子换成灰色",
+          "en": "Turn the shadows grey"
+        },
+        "paintAlt": "images/the-magpie-grey-shadows.jpg",
+        "note": {
+          "zh": "这是示意。以前很多画家把影子画成灰色或黑色；莫奈画成了蓝色。",
+          "en": "This is an illustration. Many earlier painters made shadows grey or black; Monet made them blue."
+        }
+      }
+    ]
+  },
+  "softEdge": true,
+  "sources": [
+    {
+      "title": {
+        "zh": "奥赛博物馆：喜鹊（法文作品页）",
+        "en": "Musée d'Orsay: La Pie (French)"
+      },
+      "url": "https://www.musee-orsay.fr/fr/oeuvres/la-pie-715"
+    },
+    {
+      "title": {
+        "zh": "奥赛博物馆：喜鹊（英文作品页）",
+        "en": "Musée d'Orsay: La Pie (English)"
+      },
+      "url": "https://www.musee-orsay.fr/en/artworks/la-pie-715"
+    },
+    {
+      "title": {
+        "zh": "巴黎市：奥赛的莫奈路线“Je passe ma vie à peindre”",
+        "en": "Paris.fr: “Je passe ma vie à peindre”, a Monet route at the Orsay"
+      },
+      "url": "https://www.paris.fr/evenements/je-passe-ma-vie-a-peindre-un-parcours-claude-monet-en-galerie-impressionniste-117931"
+    },
+    {
+      "title": {
+        "zh": "Artnet News：关于《喜鹊》的三个事实",
+        "en": "Artnet News: 3 surprising facts about *The Magpie*"
+      },
+      "url": "https://news.artnet.com/art-world/monet-the-magpie-three-facts-2399720"
+    },
+    {
+      "title": {
+        "zh": "Wikimedia Commons：图片文件页",
+        "en": "Wikimedia Commons: image file page"
+      },
+      "url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg"
+    },
+    {
+      "title": {
+        "zh": "维基百科（只作线索）",
+        "en": "Wikipedia (leads only)"
+      },
+      "url": "https://en.wikipedia.org/wiki/The_Magpie_(Monet)"
+    }
+  ],
+  "imageSource": {
+    "_说明": "图片来源：Wikimedia Commons 的 PD-Art 版本（Google Art Project）。不从奥赛官网下载。",
+    "text": {
+      "zh": "Wikimedia Commons，公有领域（PD-Art）",
+      "en": "Wikimedia Commons, public domain (PD-Art)"
+    },
+    "url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg",
+    "license": "公有领域（PD-Art）",
+    "files": [
+      {
+        "file": "the-magpie.jpg",
+        "from": "Wikimedia Commons（Google Art Project 文件的 1920px 版本，2026-11-30 下载，缩到 1800 × 1221）",
+        "url": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg",
+        "license": "公有领域（PD-Art）",
+        "status": "符合",
+        "verified": "2026-11-30",
+        "note": "2026-11-30 通过 Commons API 核对：LicenseShortName = Public domain，Copyrighted = False，License = pd"
+      },
+      {
+        "file": "the-magpie-grey-shadows.jpg",
+        "from": "从 the-magpie.jpg 改出来的示意图（雪地上偏蓝的影子换成灰色），独家发现用",
+        "url": "",
+        "license": "同 the-magpie.jpg",
+        "status": "符合",
+        "verified": "2026-11-30"
+      }
+    ]
+  },
+  "lastVerified": "2026-11-30"
+}
