@@ -531,7 +531,7 @@ const AMBIENCE = {
     every(st, 14, 30, splash);
     every(st, 8, 18, t => bird(out, t));
   },
-  // 夏天的磨坊池塘（康斯太布尔《干草车》）：流水声，马蹄偶尔踩水，远处鸟叫，很久才有一声远处的狗叫（A summer millpond）
+  // 夏天的磨坊池塘（康斯特布尔《干草车》）：流水声，马蹄偶尔踩水，远处鸟叫，很久才有一声远处的狗叫（A summer millpond）
   'summer-river'(out, st) {
     const flow = loopNoise('brown', out, { type: 'bandpass', freq: 650, q: 0.5, gain: 0.07 });   // 流水：音量慢慢起伏
     st.timers.push(setInterval(() => flow.g.gain.setTargetAtTime(0.05 + 0.04 * Math.random(), ctx.currentTime, 1.5), 3000));
