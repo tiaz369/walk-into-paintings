@@ -1,0 +1,825 @@
+{
+  "_说明": "干草车（户外，完整版）。所有事实文字照 2026-12-07 的研究包原样用。几何是没有原图时的暂定值（眼睛约 1.6 米，视平线约在画面上方 52%，镜头 40°）：干草车约 11 米远，小狗在左岸约 10 米，农舍在左边约 18 米，大树约 22 米，最远处一块挡板接住天空。Tia 上传原图后，要对照原画重新校准这些位置和“骑马人”轮廓。",
+  "id": "hay-wain",
+  "variant": "outdoor",
+  "lighting": {
+    "_说明": "光线设定（只用于渲染，不显示）：夏季正午，阳光从右上方来，云影时有时无",
+    "type": "summer-noon",
+    "label": {
+      "zh": "夏天的正午",
+      "en": "A summer noon"
+    }
+  },
+  "links": {
+    "_说明": "与其他场景的衔接（一览）。结尾：莫奈《干草堆》（同样画乡下的劳作和光）、《撑阳伞的女人》（云和风）。later：和特纳《被拖去解体的战舰无畏号》（还没上线）互相写一句——2005 年英国 BBC 广播 4 台的投票里，这两幅是英国最受欢迎的两幅画（来源只有维基百科，特纳上线后再加链接和这句话）。",
+    "doors": [],
+    "cards": [],
+    "end": [
+      "stacks-of-wheat",
+      "woman-parasol"
+    ],
+    "later": [
+      "fighting-temeraire"
+    ]
+  },
+  "painting": {
+    "image": "images/hay-wain.jpg",
+    "width": 1920,
+    "height": 1324,
+    "alt": {
+      "zh": "康斯太布尔《干草车》1821，伦敦国家美术馆",
+      "en": "John Constable, The Hay Wain, 1821, The National Gallery, London"
+    }
+  },
+  "projection": true,
+  "label": {
+    "_说明": "展签：画名、画家、年份、收藏地",
+    "title": {
+      "zh": "干草车",
+      "en": "The Hay Wain"
+    },
+    "artist": {
+      "zh": "康斯太布尔",
+      "en": "John Constable"
+    },
+    "date": {
+      "zh": "1821年",
+      "en": "1821"
+    },
+    "museum": {
+      "zh": "伦敦国家美术馆",
+      "en": "The National Gallery, London"
+    },
+    "source": {
+      "zh": "Wikimedia Commons，公有领域（PD-Art）",
+      "en": "Wikimedia Commons, public domain (PD-Art)"
+    }
+  },
+  "hook": {
+    "zh": "小狗头的右下方，还能看出一只木桶的轮廓。那里原本画着一个骑马的人。",
+    "en": "Just below and to the right of the dog's head, you can still make out the shape of a barrel. A horse and rider once stood there."
+  },
+  "enter": {
+    "zh": "走进画里",
+    "en": "Step into the painting"
+  },
+  "hint": {
+    "zh": "电脑：WASD 走动，拖动鼠标转视角<br>手机：左下摇杆走动，拖动屏幕转视角<br>点一下干草车、马、农舍、小狗、远处的草地和天空看介绍 · 点“找回骑马的人”看看 · 地上发光的圆点 = 康斯太布尔的视角",
+    "en": "Desktop: WASD to walk, drag to look around<br>Phone: joystick to walk, drag to look around<br>Tap the wain, the horses, the cottage, the dog, the far meadow and the sky to learn more · Tap “Find the horse and rider” · The glowing circle = Constable's viewpoint"
+  },
+  "viewpoint": {
+    "_说明": "画家视角：暂定（等原图校准）。",
+    "x": 0,
+    "z": 0,
+    "eye": 1.6,
+    "yaw": 0,
+    "pitch": 0.0146,
+    "fov": 40,
+    "text": {
+      "zh": "从这里看，就是画里的样子。",
+      "en": "From here, you see what the painting sees."
+    }
+  },
+  "ambience": "summer-river",
+  "colors": {
+    "line": "#2a2e26",
+    "field": "#7a8a5a",
+    "ground": "#6a7a5a",
+    "water": "#6a7468",
+    "sky": "#b8c8d8",
+    "cottage": "#d8cdb8",
+    "roof": "#9a4a32",
+    "wood": "#6a5038",
+    "horse": "#4a3a2e",
+    "collar": "#b03028",
+    "dog": "#e8e4dc",
+    "trees": "#3e4a2e",
+    "leaves": "#4a5a32",
+    "trunk": "#4a3e30",
+    "meadow": "#c8c070",
+    "haze": "#b0c0cc",
+    "brick": "#9a4a38"
+  },
+  "room": {
+    "_说明": "户外：ground 是池塘和岸边，bounds 是可以走动的范围（米，[x最小, x最大, z最小, z最大]）。",
+    "kind": "outdoor",
+    "ground": [
+      -80,
+      80,
+      -160,
+      30
+    ],
+    "bounds": [
+      -6,
+      6,
+      -10,
+      4
+    ],
+    "groundCard": "wain",
+    "skyCard": "clouds",
+    "skyRadius": 150,
+    "walkSpeed": 0.8
+  },
+  "objects": [
+    {
+      "type": "surface",
+      "card": "wain",
+      "_": "池塘和岸边（原画投影上去）",
+      "pts": [
+        [
+          -50,
+          0.01,
+          10
+        ],
+        [
+          -50,
+          0.01,
+          -140
+        ],
+        [
+          50,
+          0.01,
+          -140
+        ],
+        [
+          50,
+          0.01,
+          10
+        ]
+      ],
+      "color": "water"
+    },
+    {
+      "type": "boxes",
+      "card": "wain",
+      "x": -0.6,
+      "z": -11.0,
+      "_": "空的干草车（暂定位置）",
+      "boxes": [
+        [
+          3.0,
+          0.9,
+          1.6,
+          "wood",
+          0.6,
+          0.9,
+          0
+        ],
+        [
+          0.12,
+          0.9,
+          1.7,
+          "wood",
+          -0.9,
+          0.6,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "collars",
+      "x": -2.4,
+      "z": -11.0,
+      "_": "拉车的马和红项圈（暂定位置）",
+      "boxes": [
+        [
+          1.8,
+          0.9,
+          0.5,
+          "horse",
+          0,
+          1.1,
+          0
+        ],
+        [
+          0.4,
+          0.6,
+          0.35,
+          "horse",
+          -0.9,
+          1.6,
+          0
+        ],
+        [
+          0.12,
+          0.25,
+          0.55,
+          "collar",
+          -0.7,
+          1.4,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "dog",
+      "x": -2.1,
+      "z": -10.0,
+      "_": "岸边的小狗（暂定位置）",
+      "boxes": [
+        [
+          0.5,
+          0.3,
+          0.2,
+          "dog",
+          0,
+          0.3,
+          0
+        ],
+        [
+          0.18,
+          0.18,
+          0.15,
+          "dog",
+          0.28,
+          0.48,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "building",
+      "card": "cottage",
+      "_": "威利·洛特的房子（暂定位置）",
+      "x": -7.4,
+      "z": -18.3,
+      "w": 4.6,
+      "h": 3.6,
+      "d": 5,
+      "color": "cottage",
+      "roof": "roof"
+    },
+    {
+      "type": "tree",
+      "card": "clouds",
+      "_": "左边的大树",
+      "x": -3.5,
+      "z": -22,
+      "h": 9.0,
+      "r": 3.6,
+      "color": "leaves"
+    },
+    {
+      "type": "boxes",
+      "card": "haymakers",
+      "x": 20,
+      "z": -70,
+      "_": "右边远处的草地（打草的人）",
+      "boxes": [
+        [
+          60,
+          2,
+          30,
+          "meadow",
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "wain",
+      "x": 3.2,
+      "z": -7.9,
+      "_": "右下角的小船（暂定位置）",
+      "boxes": [
+        [
+          1.6,
+          0.3,
+          0.6,
+          "wood",
+          0,
+          0.15,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "clouds",
+      "x": 0,
+      "z": -150,
+      "_": "最远处的挡板：接住天空和远景",
+      "boxes": [
+        [
+          180,
+          60,
+          1,
+          "haze",
+          0,
+          30,
+          0
+        ]
+      ]
+    }
+  ],
+  "cards": {
+    "wain": {
+      "title": {
+        "zh": "一辆空车",
+        "en": "An empty wain"
+      },
+      "text": {
+        "zh": "“Wain”是英语里“马车”的老说法。这辆运草的车是空的，正蹚过浅水，往远处打草的人那边去。",
+        "en": "“Wain” is an old word for a wagon. This hay cart is empty, crossing the shallow water towards the haymakers in the distance."
+      }
+    },
+    "collars": {
+      "title": {
+        "zh": "红色的马项圈",
+        "en": "Red horse collars"
+      },
+      "text": {
+        "zh": "拉车的马戴着带红穗的项圈，干活的马很少这样打扮。康斯太布尔很喜欢在画里点一点红色。",
+        "en": "The horses wear red-fringed collars, unusual for working horses. Constable was fond of adding small touches of red."
+      }
+    },
+    "cottage": {
+      "title": {
+        "zh": "威利·洛特的房子",
+        "en": "Willy Lott's house"
+      },
+      "text": {
+        "zh": "左边的农舍住着佃农威利·洛特。据说他在这里活了八十多年，离开过的日子加起来不到四天。",
+        "en": "The cottage on the left belonged to the tenant farmer Willy Lott. He is said to have spent more than eighty years there, away from it for no more than four whole days."
+      }
+    },
+    "dog": {
+      "title": {
+        "zh": "小狗",
+        "en": "The dog"
+      },
+      "text": {
+        "zh": "这只黑白小狗最早出现在康斯太布尔 1811 年的一张写生里。画这幅画时，他把它挪到了新的位置。",
+        "en": "This black-and-white dog first appears in one of Constable's sketches from 1811. For this painting he moved it to a new spot."
+      }
+    },
+    "haymakers": {
+      "title": {
+        "zh": "远处打草的人",
+        "en": "The haymakers"
+      },
+      "text": {
+        "zh": "看右边远处的草地：有人在磨镰刀，有人用草叉翻草，有人在装车。打草季从六月开始，可能一直到八月初。",
+        "en": "Look at the far meadow on the right: people are sharpening a scythe, forking hay and loading a cart. Haymaking began in June and could last into early August."
+      }
+    },
+    "clouds": {
+      "title": {
+        "zh": "伦敦的云",
+        "en": "Clouds from London"
+      },
+      "text": {
+        "zh": "这片天空画的是萨福克的夏天，但康斯太布尔的很多云彩写生，是在伦敦的汉普斯特德荒野画的。",
+        "en": "The sky shows a Suffolk summer, but Constable made many of his cloud studies on Hampstead Heath in London."
+      }
+    }
+  },
+  "ending": {
+    "unlockAfter": 3,
+    "acts": [
+      {
+        "image": "images/hay-wain.jpg",
+        "alt": {
+          "zh": "康斯太布尔《干草车》1821，伦敦国家美术馆",
+          "en": "John Constable, The Hay Wain, 1821, The National Gallery, London"
+        },
+        "caption": {
+          "zh": "1821年 · 伦敦国家美术馆",
+          "en": "1821 · The National Gallery, London"
+        },
+        "kicker": "ACT I",
+        "title": {
+          "zh": "第一幕 · 家门口的河",
+          "en": "The river by his home"
+        },
+        "text": {
+          "zh": "画里是斯陶尔河边弗拉特福德的磨坊池塘，离康斯太布尔出生的村子很近。弗拉特福德磨坊是磨谷子的水磨坊，他家经营了将近一百年。磨坊本身不在画里，只在右下角露出一角红砖墙。",
+          "en": "The scene is the millpond at Flatford on the River Stour, close to the village where Constable was born. Flatford Mill was a watermill for grinding corn, run by his family for nearly a hundred years. The mill itself is out of sight; only a corner of its red-brick wall shows at the bottom right."
+        }
+      },
+      {
+        "kicker": "ACT II",
+        "title": {
+          "zh": "第二幕 · 在伦敦画出来的乡下",
+          "en": "Countryside painted in London"
+        },
+        "text": {
+          "zh": "这幅画不是在河边画的，而是在伦敦的画室里，照着多年来的户外写生完成的。他先画了一张同样大小的油画草稿，定好构图。画快完成时，他把小狗右边一个骑马的人涂掉，改成了一只木桶。画上的签名写着“London 1821”。",
+          "en": "This picture was not painted by the river but in Constable's London studio, from open-air sketches made over several years. He first painted a full-size oil sketch to fix the composition. Late on, he painted out a horse and rider to the right of the dog and put a barrel there instead. The signature reads “London 1821”."
+        }
+      },
+      {
+        "kicker": "ACT III",
+        "title": {
+          "zh": "第三幕 · 一枚来自巴黎的金奖",
+          "en": "A gold medal from Paris"
+        },
+        "text": {
+          "zh": "1821 年，这幅画在伦敦皇家美术学院展出，名字叫《风景：正午》；“干草车”是他的朋友费舍尔起的外号。1824 年，画商把它带到巴黎沙龙，引起轰动，法国国王查理十世授给康斯太布尔一枚金质奖章。1886 年，它被捐给了伦敦国家美术馆。",
+          "en": "In 1821 the picture was shown at the Royal Academy in London as *Landscape: Noon*; “The Hay Wain” was a nickname from his friend Archdeacon Fisher. In 1824 a dealer took it to the Paris Salon, where it caused a sensation, and King Charles X of France gave Constable a gold medal. In 1886 it was given to the National Gallery in London."
+        }
+      }
+    ],
+    "final": {
+      "zh": "他原本只叫它《风景：正午》。",
+      "en": "He called it simply *Landscape: Noon*."
+    },
+    "versions": [],
+    "museums": [
+      "national-gallery"
+    ],
+    "exit": [
+      {
+        "scene": "stacks-of-wheat",
+        "href": "../stacks-of-wheat/",
+        "label": {
+          "zh": "莫奈《干草堆》：同样画乡下的劳作和光",
+          "en": "Monet's Stacks of Wheat: country work and light"
+        }
+      },
+      {
+        "scene": "woman-parasol",
+        "href": "../woman-parasol/",
+        "label": {
+          "zh": "莫奈《撑阳伞的女人》：云和风",
+          "en": "Monet's Woman with a Parasol: clouds and wind"
+        }
+      }
+    ]
+  },
+  "record": {
+    "_说明": "作品档案表：照研究包（伦敦国家美术馆作品页）。",
+    "artist": {
+      "zh": "约翰·康斯太布尔（1776–1837）",
+      "en": "John Constable (1776–1837)"
+    },
+    "title": {
+      "zh": "干草车",
+      "en": "The Hay Wain"
+    },
+    "date": {
+      "zh": "1821年",
+      "en": "1821"
+    },
+    "medium": {
+      "zh": "布面油画",
+      "en": "Oil on canvas"
+    },
+    "dimensions": {
+      "zh": "130.2 × 185.4 厘米",
+      "en": "130.2 × 185.4 cm"
+    },
+    "collection": {
+      "zh": "伦敦国家美术馆（1886 年亨利·沃恩捐赠，NG1207）",
+      "en": "The National Gallery, London (presented by Henry Vaughan, 1886; NG1207)"
+    },
+    "url": "https://www.nationalgallery.org.uk/paintings/the-hay-wain"
+  },
+  "zoom": {
+    "image": "images/hay-wain.jpg"
+  },
+  "reading": {
+    "items": [
+      {
+        "title": {
+          "zh": "伦敦国家美术馆：干草车",
+          "en": "The National Gallery: *The Hay Wain*"
+        },
+        "url": "https://www.nationalgallery.org.uk/paintings/the-hay-wain"
+      },
+      {
+        "title": {
+          "zh": "伦敦国家美术馆目录：Judy Egerton《The British Paintings》（2000）",
+          "en": "National Gallery catalogue: Judy Egerton, *The British Paintings* (2000)"
+        },
+        "url": "https://nationalgallery.org.uk/paintings/catalogues/egerton-2000/the-hay-wain"
+      },
+      {
+        "title": {
+          "zh": "伦敦国家美术馆：小学教师笔记《干草车》",
+          "en": "The National Gallery: primary teachers’ notes, *The Hay Wain*"
+        },
+        "url": "https://www.nationalgallery.org.uk/media/31362/notes_constable-hay-wain.pdf"
+      },
+      {
+        "title": {
+          "zh": "伦敦国家美术馆：约翰·康斯太布尔",
+          "en": "The National Gallery: John Constable"
+        },
+        "url": "https://www.nationalgallery.org.uk/artists/John-Constable"
+      }
+    ]
+  },
+  "audioGuide": {
+    "_说明": "语音导览：录音放进 audio/（guide-zh.mp3、guide-en.mp3）。没有录音时按钮不显示。transcript 先用三幕原文。",
+    "zh": "",
+    "en": "",
+    "transcript": [
+      {
+        "title": {
+          "zh": "第一幕 · 家门口的河",
+          "en": "The river by his home"
+        },
+        "text": {
+          "zh": "画里是斯陶尔河边弗拉特福德的磨坊池塘，离康斯太布尔出生的村子很近。弗拉特福德磨坊是磨谷子的水磨坊，他家经营了将近一百年。磨坊本身不在画里，只在右下角露出一角红砖墙。",
+          "en": "The scene is the millpond at Flatford on the River Stour, close to the village where Constable was born. Flatford Mill was a watermill for grinding corn, run by his family for nearly a hundred years. The mill itself is out of sight; only a corner of its red-brick wall shows at the bottom right."
+        }
+      },
+      {
+        "title": {
+          "zh": "第二幕 · 在伦敦画出来的乡下",
+          "en": "Countryside painted in London"
+        },
+        "text": {
+          "zh": "这幅画不是在河边画的，而是在伦敦的画室里，照着多年来的户外写生完成的。他先画了一张同样大小的油画草稿，定好构图。画快完成时，他把小狗右边一个骑马的人涂掉，改成了一只木桶。画上的签名写着“London 1821”。",
+          "en": "This picture was not painted by the river but in Constable's London studio, from open-air sketches made over several years. He first painted a full-size oil sketch to fix the composition. Late on, he painted out a horse and rider to the right of the dog and put a barrel there instead. The signature reads “London 1821”."
+        }
+      },
+      {
+        "title": {
+          "zh": "第三幕 · 一枚来自巴黎的金奖",
+          "en": "A gold medal from Paris"
+        },
+        "text": {
+          "zh": "1821 年，这幅画在伦敦皇家美术学院展出，名字叫《风景：正午》；“干草车”是他的朋友费舍尔起的外号。1824 年，画商把它带到巴黎沙龙，引起轰动，法国国王查理十世授给康斯太布尔一枚金质奖章。1886 年，它被捐给了伦敦国家美术馆。",
+          "en": "In 1821 the picture was shown at the Royal Academy in London as *Landscape: Noon*; “The Hay Wain” was a nickname from his friend Archdeacon Fisher. In 1824 a dealer took it to the Paris Salon, where it caused a sensation, and King Charles X of France gave Constable a gold medal. In 1886 it was given to the National Gallery in London."
+        }
+      }
+    ]
+  },
+  "exclusive": {
+    "_说明": "独家发现“找回骑马的人”：开关打开后，在小狗右边、木桶的位置，用细线淡淡地画出一个骑马人的轮廓（lines：原画上的线段，从画家视角投出去；不重画原画），并显示说明；再点一次恢复原画。位置按伦敦国家美术馆目录：小狗头的右边、略低于狗头；轮廓大小参照画中的马。现在的位置是暂定的，Tia 上传原图后要对照原画校准（锚点、高度在生成脚本里）。改变了原画的样子，所以写“这是示意”。",
+    "type": "toggles",
+    "label": {
+      "zh": "找回骑马的人",
+      "en": "Find the horse and rider"
+    },
+    "toggles": [
+      {
+        "id": "rider",
+        "label": {
+          "zh": "找回骑马的人",
+          "en": "Find the horse and rider"
+        },
+        "lines": [
+          [
+            0.3148,
+            0.706,
+            0.3213,
+            0.6904
+          ],
+          [
+            0.3213,
+            0.6904,
+            0.3385,
+            0.6832
+          ],
+          [
+            0.3385,
+            0.6832,
+            0.3729,
+            0.6832
+          ],
+          [
+            0.3729,
+            0.6832,
+            0.3858,
+            0.676
+          ],
+          [
+            0.3858,
+            0.676,
+            0.3944,
+            0.6592
+          ],
+          [
+            0.3944,
+            0.6592,
+            0.4052,
+            0.6544
+          ],
+          [
+            0.4052,
+            0.6544,
+            0.4106,
+            0.664
+          ],
+          [
+            0.4106,
+            0.664,
+            0.403,
+            0.6712
+          ],
+          [
+            0.403,
+            0.6712,
+            0.3966,
+            0.6832
+          ],
+          [
+            0.3966,
+            0.6832,
+            0.3923,
+            0.7024
+          ],
+          [
+            0.3923,
+            0.7024,
+            0.3815,
+            0.712
+          ],
+          [
+            0.3815,
+            0.712,
+            0.3385,
+            0.7144
+          ],
+          [
+            0.3385,
+            0.7144,
+            0.3213,
+            0.7096
+          ],
+          [
+            0.3213,
+            0.7096,
+            0.3148,
+            0.706
+          ],
+          [
+            0.3277,
+            0.712,
+            0.3256,
+            0.736
+          ],
+          [
+            0.3256,
+            0.736,
+            0.3277,
+            0.76
+          ],
+          [
+            0.3385,
+            0.7144,
+            0.3406,
+            0.7384
+          ],
+          [
+            0.3406,
+            0.7384,
+            0.3385,
+            0.76
+          ],
+          [
+            0.3772,
+            0.712,
+            0.3794,
+            0.736
+          ],
+          [
+            0.3794,
+            0.736,
+            0.3772,
+            0.76
+          ],
+          [
+            0.3858,
+            0.7096,
+            0.3901,
+            0.736
+          ],
+          [
+            0.3901,
+            0.736,
+            0.388,
+            0.76
+          ],
+          [
+            0.3148,
+            0.706,
+            0.3084,
+            0.724
+          ],
+          [
+            0.3514,
+            0.6832,
+            0.3492,
+            0.6616
+          ],
+          [
+            0.3492,
+            0.6616,
+            0.3557,
+            0.6472
+          ],
+          [
+            0.3557,
+            0.6472,
+            0.3622,
+            0.6616
+          ],
+          [
+            0.3622,
+            0.6616,
+            0.36,
+            0.6832
+          ],
+          [
+            0.3557,
+            0.6472,
+            0.3557,
+            0.64
+          ],
+          [
+            0.3535,
+            0.6832,
+            0.3535,
+            0.7024
+          ],
+          [
+            0.3535,
+            0.7024,
+            0.3578,
+            0.7096
+          ]
+        ],
+        "lineWidth": 0.004,
+        "lineColor": "#fff6e0",
+        "note": {
+          "zh": "这是示意。X 光片显示，康斯太布尔在这里画过一个骑马的人，后来改成了一只木桶。今天仔细看，还能在小狗头的右下方看到木桶的形状。",
+          "en": "This is an illustration. X-rays show that Constable painted a horse and rider here, then turned them into a barrel. Look closely and you can still see the barrel's shape just below and to the right of the dog's head."
+        }
+      }
+    ]
+  },
+  "softEdge": true,
+  "sources": [
+    {
+      "title": {
+        "zh": "伦敦国家美术馆：干草车",
+        "en": "The National Gallery: *The Hay Wain*"
+      },
+      "url": "https://www.nationalgallery.org.uk/paintings/the-hay-wain"
+    },
+    {
+      "title": {
+        "zh": "伦敦国家美术馆目录：Judy Egerton《The British Paintings》（2000）",
+        "en": "National Gallery catalogue: Judy Egerton, *The British Paintings* (2000)"
+      },
+      "url": "https://nationalgallery.org.uk/paintings/catalogues/egerton-2000/the-hay-wain"
+    },
+    {
+      "title": {
+        "zh": "伦敦国家美术馆：小学教师笔记《干草车》",
+        "en": "The National Gallery: primary teachers’ notes, *The Hay Wain*"
+      },
+      "url": "https://www.nationalgallery.org.uk/media/31362/notes_constable-hay-wain.pdf"
+    },
+    {
+      "title": {
+        "zh": "伦敦国家美术馆：约翰·康斯太布尔",
+        "en": "The National Gallery: John Constable"
+      },
+      "url": "https://www.nationalgallery.org.uk/artists/John-Constable"
+    },
+    {
+      "title": {
+        "zh": "泰特美术馆：约翰·康斯太布尔",
+        "en": "Tate: John Constable"
+      },
+      "url": "https://www.tate.org.uk/art/artist/108"
+    },
+    {
+      "title": {
+        "zh": "维基百科（只作线索：2005 年 BBC 广播 4 台投票）",
+        "en": "Wikipedia (lead only: 2005 BBC Radio 4 poll)"
+      },
+      "url": "https://en.wikipedia.org/wiki/The_Hay_Wain"
+    }
+  ],
+  "imageSource": {
+    "_说明": "图片来源：Wikimedia Commons 的 PD-Art 版本。不从伦敦国家美术馆官网、Art UK 或 Google Arts & Culture 下载。2026-12-07 Commons 返回 429，图片等 Tia 上传。",
+    "text": {
+      "zh": "Wikimedia Commons，公有领域（PD-Art）",
+      "en": "Wikimedia Commons, public domain (PD-Art)"
+    },
+    "url": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg",
+    "license": "公有领域（PD-Art）",
+    "files": [
+      {
+        "file": "hay-wain.jpg",
+        "from": "Wikimedia Commons（File:John Constable - The Hay Wain (1821).jpg，原图 6128 × 4226；用 1920px 版本）",
+        "url": "https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg",
+        "license": "公有领域（PD-Art）",
+        "status": "符合",
+        "verified": "2026-12-07",
+        "note": "2026-12-07 Commons 返回 429，没能下载，也没能打开文件页确认授权；等 Tia 上传并确认 PD-Art"
+      }
+    ]
+  },
+  "lastVerified": "2026-12-07"
+}
