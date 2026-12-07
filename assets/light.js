@@ -9,7 +9,7 @@
 // 移动鼠标、拖动或转动手机时，前面的层移动得多一点，看起来像微微转动视角。
 // 文字、卡片、故事都写在 scene.json 里（结构和 3D 场景一样，按钮和样式也共用）。
 // =====================================================================
-import { bi, ui, escItalic, textOf, altAttr, removeStatic, sameUrl, lang, onLang, wirePrefs, langSwitchHTML, creditHTML, rightsHTML, hookHTML, imageSourceHTML, loadRegistry, sceneCard, seeInPersonHTML, cleanToggle, shortHint, track, oneMinuteHTML, oneMinute, worldMap, ROOT, markSeen, mountSubscribe } from './site.js';
+import { bi, ui, escItalic, textOf, altAttr, removeStatic, sameUrl, lang, onLang, wirePrefs, langSwitchHTML, creditHTML, rightsHTML, hookHTML, introTextOpen, introTextClose, wireIntroText, imageSourceHTML, loadRegistry, sceneCard, seeInPersonHTML, cleanToggle, shortHint, track, oneMinuteHTML, oneMinute, worldMap, ROOT, markSeen, mountSubscribe } from './site.js';
 import { setupGuide } from './guide.js';
 import { setupShareCard, shareBtnHTML, endMainHTML } from './share.js';
 import { setupPersonal, saveBtnHTML } from './personal.js';
@@ -91,8 +91,8 @@ function buildDOM(S, R, meta) {
     <div id="introBottom">
       <button id="enter" class="btn primary">${bi(S.enter)}</button>
       ${oneMinuteHTML()}
-      ${hookHTML(S.hook)}
-      <div id="introInfo" class="panel"><div class="lbl">${bi(labelLine, ' / ')}</div><div>${imgLine}</div></div>
+      ${introTextOpen()}${hookHTML(S.hook)}
+      <div id="introInfo" class="panel"><div class="lbl">${bi(labelLine, ' / ')}</div><div>${imgLine}</div></div>${introTextClose()}
     </div>
   </div>
   <a id="sceneHome" href="${ROOT}">← ${ui('走进名画', 'Walk into Paintings')}</a>
@@ -250,6 +250,7 @@ function run(S, R) {
   }
   fit(); window.addEventListener('resize', fit);
   const introImg = $('introImg');
+  wireIntroText();   // 首屏文字可以收起
   const introFail = () => { introImg.classList.add('hidden'); $('introMissing').classList.remove('hidden'); };
   introImg.addEventListener('error', introFail, { once: true });
   if (introImg.complete && introImg.naturalWidth === 0) introFail();
