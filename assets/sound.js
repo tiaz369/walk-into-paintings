@@ -531,6 +531,18 @@ const AMBIENCE = {
     every(st, 14, 30, splash);
     every(st, 8, 18, t => bird(out, t));
   },
+  // 夏天的磨坊池塘（康斯太布尔《干草车》）：流水声，马蹄偶尔踩水，远处鸟叫，很久才有一声远处的狗叫（A summer millpond）
+  'summer-river'(out, st) {
+    const flow = loopNoise('brown', out, { type: 'bandpass', freq: 650, q: 0.5, gain: 0.07 });   // 流水：音量慢慢起伏
+    st.timers.push(setInterval(() => flow.g.gain.setTargetAtTime(0.05 + 0.04 * Math.random(), ctx.currentTime, 1.5), 3000));
+    lap(out, ctx.currentTime + 0.6); every(st, 3, 7, t => lap(out, t));
+    const hoof = t => { for (let k = 0; k < 2; k++) burst(out, t + k * rnd(0.35, 0.5), { kind: 'white', type: 'bandpass', freq: rnd(700, 1100), q: 0.8, vol: 0.07, dur: 0.25, p: -0.3 }); };   // 马蹄踩水：两下水花
+    every(st, 9, 20, hoof);
+    bird(out, ctx.currentTime + 1); every(st, 3, 8, t => bird(out, t));
+    const bark = t => { const far = ctx.createGain(); far.gain.value = 0.5; far.connect(out);
+      tone(far, t, { f0: 620, f1: 380, type: 'sawtooth', vol: 0.025, dur: 0.11, p: -0.2 }); tone(far, t + 0.24, { f0: 600, f1: 360, type: 'sawtooth', vol: 0.02, dur: 0.1, p: -0.2 }); };
+    every(st, 35, 70, bark);   // 偶尔一声远处的狗叫
+  },
   // 长草与蝴蝶：春天花园里的鸟叫，风吹长草的沙沙声，远处的蜜蜂（Long grass in a spring garden）
   'long-grass'(out, st) {
     loopNoise('brown', out, { freq: 300, gain: 0.05 });
