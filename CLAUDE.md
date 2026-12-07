@@ -12,6 +12,7 @@ How the code is laid out and how a scene is added: `README.md`.
 
 ## Facts and text
 - Never invent facts. Every fact needs a source; the owning museum's official page wins conflicts (spec 2.3). Wikipedia/Wikimedia only for leads and files.
+- Chinese names of people and places use the most common mainland form (check several sources, not only Wikipedia). Claude checks names and display (Safari/WebKit screenshots) before every PR, so Tia doesn't have to find these problems.
 - Interpretations are hedged: "可能 / perhaps / may".
 - Every visible text has Chinese and English (`{"zh": …, "en": …}`).
 - Missing size/date on the official page: leave empty and flag it; never estimate.
