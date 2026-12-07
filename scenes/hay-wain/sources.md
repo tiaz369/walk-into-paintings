@@ -11,6 +11,6 @@
 - 图片：https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg
 
 ## 待 Tia 确认
-- 图片授权：下载前打开 Commons 文件页，确认写的是 PD-Art / Public domain。
+- 图片授权：2026-12-07 通过 Commons API 核对，写的是 Public domain（Copyrighted = False）。
 - 新时期“浪漫主义”：已新增（periods → romanticism），不想加就把 period 改成 null。
 - BBC 投票那一句只有维基百科来源：现在只登记在 links.later，页面上还没显示。
