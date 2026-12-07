@@ -272,6 +272,15 @@ body.scene canvas { display: block; touch-action: none; }
 #enter span.en { font-size: 12px; opacity: .8; }
 #introInfo { width: max-content; max-width: 100%; padding: 6px 12px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.7; }
 #introInfo .lbl { color: var(--ink); }
+/* 首屏文字（一句话 + 画名信息条）：右上角小“×”收起；收起后左下角“显示文字”展开（所有场景） */
+#introText { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.6vh; max-width: 100%; }
+#introText > * { pointer-events: auto; }
+.intro-x { position: absolute; top: -12px; right: -8px; z-index: 2; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--muted); font-size: 16px; line-height: 26px; cursor: pointer; }
+.intro-x:hover, .intro-x:focus-visible { color: var(--ink); }
+.intro-show { position: fixed; left: 12px; bottom: 12px; z-index: 21; font-size: 12px; padding: 5px 12px; gap: .4em; background: var(--paper); display: none; }
+#intro.text-hidden #introText { display: none; }
+#intro.text-hidden .intro-show { display: inline-flex; }
+#intro.fade .intro-show { display: none; }
 #introHook { max-width: 34em; margin: 0; padding: 8px 14px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--ink); }   /* 首屏的一句话（hook） */
 #contentNote { font-size: 11px; color: var(--muted); text-align: center; }
 body.lang-both #contentNote .zh + .en::before { content: " / "; }
@@ -783,12 +792,13 @@ body.lang-both .col-row h3 .en { font-size: .68em; color: var(--muted); font-sty
 /* ---------- 故事和卡片的正文排版（所有场景） ----------
    标题、英文副标题居中；中英文正文一样宽（约 36em）、都左对齐、左边在同一条线上；行高都是 1.75；中英文之间空得多一点。
    英文正文用衬线体（EB Garamond），比中文大一点（衬线英文看起来偏小），颜色比中文浅一点但对比度够。
-   中文：text-wrap: pretty（避免最后一行只剩一个字）；英文不用它（会让行尾提前换行，右边空太多）。
+   中文：text-wrap: wrap（不用 pretty / balance：Safari 等浏览器会让中文提前换行，右边空一大块）。字重统一 400（字体文件只有 400，加粗会变成假粗体）。
    中文原来两端对齐，字间距会被拉开（大多数浏览器不支持 text-justify: inter-character），所以也改成左对齐 */
 .act-text { width: 100%; max-width: 36em; margin: 0 auto; text-align: center; }
 .act-text p, #card p, .artist-bio p { text-align: left; hyphens: manual; line-height: 1.75; }
 .artist-bio p .zh { display: block; }
-.act-text p.zh, #card p.zh, .artist-bio p .zh { text-align: left; text-justify: inter-character; text-wrap: pretty; }
+.act-text p.zh, #card p.zh, .artist-bio p .zh, #introHook .zh { text-align: left; text-justify: inter-character; text-wrap: wrap; font-weight: 400; }
+#introHook .zh { text-align: center; }
 .act-text p.en, #card p.en, .artist-bio p .en { font-family: var(--text-serif); color: var(--ink-en); text-wrap: wrap; }
 .act-text p.en { font-size: 16.5px; }   /* 中文 15px 的 1.1 倍 */
 #card p.en { font-size: 15px; }         /* 中文 14px 的约 1.07 倍 */

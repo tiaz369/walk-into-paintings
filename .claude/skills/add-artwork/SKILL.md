@@ -22,7 +22,9 @@ Turn one approved painting into a live-ready scene (`scenes/<id>/` + `data/scene
 8. **Build** — `python3 tools/build.py`; read the `check_scenes.py` output.
 9. **Verify** — run the `verify-artwork` skill:
    `python3 tools/verify_artwork.py <id> --browser --lighthouse --links`. Fix every FAIL; look at the screenshots.
-10. **Deliver** — commit on the session branch, push, open a PR whose description is the delivery report (`reference/delivery-report.md`). Send Tia the phone screenshots. Tia merges.
+10. **Chinese font** — new scene text may use new 汉字. Regenerate `assets/fonts/zh-serif.woff2` and pass the font check before delivery:
+   `python3 tools/zh_font_chars.py . chars.txt` → `python3 tools/zh_font_build.py <fonttools dir> chars.txt <noto-serif-sc files dir> <tmp dir> assets/fonts/zh-serif.woff2` (the printed `missing` must be empty) → `bash tools/verify_setup.sh` must end with PASS (no missing characters, no `text-wrap: pretty/balance` in CSS). Chinese paragraphs stay weight 400.
+11. **Deliver** — commit on the session branch, push, open a PR whose description is the delivery report (`reference/delivery-report.md`). Send Tia the phone screenshots. Tia merges.
 
 # Standards
 `quality-standards.md` sections 2, 4 and 9 are the rules. The most common misses:

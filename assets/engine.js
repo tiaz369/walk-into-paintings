@@ -9,7 +9,7 @@
 // 这个文件只负责“怎么做”，不放任何某一幅画的文字。
 // =====================================================================
 import * as THREE from 'three';
-import { bi, ui, escItalic, textOf, altAttr, removeStatic, sameUrl, lang, onLang, wirePrefs, langSwitchHTML, creditHTML, rightsHTML, hookHTML, imageSourceHTML, loadRegistry, sceneCard, seeInPersonHTML, cleanToggle, shortHint, track, oneMinuteHTML, oneMinute, ROOT, markSeen, mountSubscribe } from './site.js';
+import { bi, ui, escItalic, textOf, altAttr, removeStatic, sameUrl, lang, onLang, wirePrefs, langSwitchHTML, creditHTML, rightsHTML, hookHTML, introTextOpen, introTextClose, wireIntroText, imageSourceHTML, loadRegistry, sceneCard, seeInPersonHTML, cleanToggle, shortHint, track, oneMinuteHTML, oneMinute, ROOT, markSeen, mountSubscribe } from './site.js';
 import { setupGuide } from './guide.js';
 import { setupShareCard, shareBtnHTML, endMainHTML } from './share.js';
 import { setupPersonal, saveBtnHTML } from './personal.js';
@@ -118,8 +118,8 @@ function buildDOM(S, R, meta) {
       <button id="enter" class="btn primary"><span class="zh">${S.enter.zh}</span><span class="en">${S.enter.en}</span></button>
       <div id="loadState" aria-live="polite"><span class="load-bar"><i></i></span><span class="load-txt">${ui('正在准备画里的空间…', 'Preparing the space inside the painting…')} <b>0%</b></span></div>
       ${oneMinuteHTML()}
-      ${hookHTML(S.hook)}
-      <div id="introInfo" class="panel"><div class="lbl">${bi(labelLine, ' / ')}</div><div>${imgLine}</div></div>
+      ${introTextOpen()}${hookHTML(S.hook)}
+      <div id="introInfo" class="panel"><div class="lbl">${bi(labelLine, ' / ')}</div><div>${imgLine}</div></div>${introTextClose()}
       ${S.contentNote ? `<div id="contentNote"><span class="zh">${S.contentNote.zh}</span><span class="en">${S.contentNote.en}</span></div>` : ''}
     </div>
   </div>
@@ -1430,6 +1430,7 @@ function run(S, R, meta) {
   // ---------- 开场：原画（和 3D 画面完全重合）→ 淡出 → 站在画里 ----------
   const intro = $('intro'), introImg = $('introImg');
   placeRect(introImg);
+  wireIntroText();   // 首屏文字可以收起
   const introFail = () => { introImg.classList.add('hidden'); $('introMissing').classList.remove('hidden'); };
   introImg.addEventListener('error', introFail, { once: true });
   if (introImg.complete && introImg.naturalWidth === 0) introFail();

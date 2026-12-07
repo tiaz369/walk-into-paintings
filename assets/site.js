@@ -90,6 +90,23 @@ export const SOCIAL = [
 const creditLine = ([a, name, b]) => `${esc(a)}<a href="${CREDIT.byUrl}">${esc(name)}</a>${esc(b)}`;
 // 首屏的一句话（scene.json 的 hook，中英）：放在开场原画下面、展签前面；空着就不显示
 export const hookHTML = h => h && (h.zh || h.en) ? `<p id="introHook" class="panel">${bi(h, ' / ')}</p>` : '';
+// 首屏的文字（一句话 + 画名信息条）可以收起：右上角“×”收起，左下角“显示文字”展开；记住访客的选择（localStorage，读不到就默认显示）
+const INTRO_TEXT_KEY = 'wip-intro-text';
+export const introTextOpen = () => `<div id="introText"><button id="introTextClose" class="intro-x" type="button" aria-label="收起文字 / Hide text">×</button>`;
+export const introTextClose = () => `</div><button id="introTextShow" class="btn intro-show" type="button">${ui('显示文字', 'Show text')}</button>`;
+export function wireIntroText() {
+  const intro = document.getElementById('intro'), x = document.getElementById('introTextClose'), show = document.getElementById('introTextShow');
+  if (!intro || !x || !show) return;
+  const set = hidden => {
+    intro.classList.toggle('text-hidden', hidden);
+    try { hidden ? localStorage.setItem(INTRO_TEXT_KEY, 'hidden') : localStorage.removeItem(INTRO_TEXT_KEY); } catch (e) {}
+  };
+  let hidden = false;
+  try { hidden = localStorage.getItem(INTRO_TEXT_KEY) === 'hidden'; } catch (e) {}
+  intro.classList.toggle('text-hidden', hidden);
+  x.onclick = e => { e.stopPropagation(); set(true); show.focus(); };
+  show.onclick = e => { e.stopPropagation(); set(false); x.focus(); };
+}
 // 版权声明（Tia 2026-11-24 定的措辞）：页脚和每个场景的结尾都显示
 export const RIGHTS = {
   zh: '画作均为公有领域，图片来源见每幅画的展签。文字与场景 ©\u00a02026\u00a0Tia',
