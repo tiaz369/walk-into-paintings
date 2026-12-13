@@ -11,15 +11,12 @@
     }
   },
   "links": {
-    "_说明": "与其他场景的衔接（一览）。结尾：莫奈《干草堆》（同样画乡下的劳作和光）、《撑阳伞的女人》（云和风）。later：特纳《被拖去解体的战舰无畏号》（还没上线），上线后再互相加链接。2005 年 BBC 广播 4 台投票那一句不放上页面（只有维基百科一个来源，Tia 2026-12-07 决定）。",
+    "_说明": "与其他场景的衔接（一览）。结尾：透纳《被拖去解体的战舰无畏号》（同一个展厅 40 号、同一时代的英国风景画）、莫奈《撑阳伞的女人》（云和风）。2005 年 BBC 广播 4 台投票那一句不放上页面（只有维基百科一个来源，Tia 2026-12-07 决定）。",
     "doors": [],
     "cards": [],
     "end": [
-      "stacks-of-wheat",
+      "fighting-temeraire",
       "woman-parasol"
-    ],
-    "later": [
-      "fighting-temeraire"
     ]
   },
   "painting": {
@@ -426,11 +423,11 @@
     ],
     "exit": [
       {
-        "scene": "stacks-of-wheat",
-        "href": "../stacks-of-wheat/",
+        "scene": "fighting-temeraire",
+        "href": "../fighting-temeraire/",
         "label": {
-          "zh": "莫奈《干草堆》：同样画乡下的劳作和光",
-          "en": "Monet's Stacks of Wheat: country work and light"
+          "zh": "透纳《被拖去解体的战舰无畏号》：同一个展厅（40 号）、同一时代的英国风景画",
+          "en": "Turner's The Fighting Temeraire: same room (Room 40), English landscape of the same time"
         }
       },
       {

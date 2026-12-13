@@ -50,7 +50,7 @@ function buildDOM(S, R, meta) {
   const missing = file => ui(`（找不到 ${file}）`, `(Image not found: ${file})`);
 
   // 作品档案表：画家（生卒年）、画名、年份、材质、尺寸、收藏地、来源说明
-  const REC = [['artist', '画家（生卒年）', 'Artist (dates)'], ['title', '画名', 'Title'], ['date', '年份', 'Date'],
+  const REC = [['artist', '画家（生卒年）', 'Artist (dates)'], ['title', '画名', 'Title'], ['fullTitle', '全名', 'Full title'], ['date', '年份', 'Date'],
     ['medium', '材质', 'Medium'], ['dimensions', '尺寸', 'Dimensions'], ['collection', '收藏地', 'Collection'], ['creditLine', '来源说明', 'Credit line']];
   // 博物馆作品页只在“去现场看真迹”里出现一次：作品档案里不再列，延伸阅读里同一个链接也去掉
   // 全部格子都空着时先不显示（等 Tia 提供数据）
@@ -1597,8 +1597,8 @@ function run(S, R, meta) {
       if (rev) { o.visible = false; for (const mat of [o.material, o.userData.flatMat]) if (mat) mat.opacity = 0; }
     });
     let lines = null;   // lines：开关打开时浮现的线，写的是原画上的两个点 [x1, y1, x2, y2]（0–1），从画家视角投出去
+    const at = (fx, fy) => { const d = new THREE.Vector3(fx * 2 - 1, 1 - fy * 2, 0.5).unproject(projector).sub(projector.position).normalize(); return projector.position.clone().addScaledVector(d, 2); };
     if (t.lines) {
-      const at = (fx, fy) => { const d = new THREE.Vector3(fx * 2 - 1, 1 - fy * 2, 0.5).unproject(projector).sub(projector.position).normalize(); return projector.position.clone().addScaledVector(d, 2); };
       const pos = [], w = (t.lineWidth || 0.006) / 2;   // 每条线是一条细长的面（WebGL 的线只有 1 像素宽）
       // dash：虚线（每条线切成 dash 段，只画其中一半）
       const segs = t.dash ? t.lines.flatMap(([x1, y1, x2, y2]) => Array.from({ length: t.dash }, (_, k) => k % 2 ? null : [x1 + (x2 - x1) * k / t.dash, y1 + (y2 - y1) * k / t.dash, x1 + (x2 - x1) * (k + 1) / t.dash, y1 + (y2 - y1) * (k + 1) / t.dash]).filter(Boolean)) : t.lines;
@@ -1612,7 +1612,18 @@ function run(S, R, meta) {
       lines = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: t.lineColor || '#fff3b0', transparent: true, opacity: 0, depthTest: false, side: THREE.DoubleSide }));
       lines.renderOrder = 20; lines.visible = false; lines.userData.noPaint = true; lines.userData.noDepth = true; scene.add(lines);
     }
-    const T = { t, meshes, lines, on: false, now: 0 }; toggles.push(T);
+    // labels：开关打开时浮现的小文字牌 [{ at: [x, y]（原画上的位置，0–1）, text: { zh, en } }]，和 lines 一样从画家视角放上去
+    const labels = (t.labels || []).map(l => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, opacity: 0, depthTest: false, sizeAttenuation: false }));
+      const k = innerWidth < innerHeight ? 0.26 : 0.17;   // 比门牌小一点，不挡画；竖屏手机上画面小，字牌相对大一点才看得清
+      sp.scale.set(k, k / 4, 1); sp.position.copy(at(l.at[0], l.at[1])); sp.renderOrder = 21; sp.visible = false;
+      sp.userData.noPaint = true; sp.userData.noDepth = true; sp.raycast = () => {}; scene.add(sp); return [sp, l.text];
+    });
+    if (labels.length) {
+      const setText = () => labels.forEach(([sp, l]) => { sp.material.map = labelSprite(lang === 'en' ? [l.en] : lang === 'zh' ? [l.zh] : [l.zh, l.en]); sp.material.needsUpdate = true; });
+      setText(); onLang(setText);
+    }
+    const T = { t, meshes, lines, labels, on: false, now: 0 }; toggles.push(T);
     const btn = document.querySelector(`[data-toggle="${i}"]`), note = document.querySelector(`[data-toggle-note="${i}"]`);
     if (t.crop) {   // crop：这个按钮不是开关，而是弹出原画上那一块的放大（和“镜子”一样，只是放大原画），显示 text；card：算发现了这张卡片
       popups['togZoom' + i] = $('togZoom' + i);
@@ -1715,6 +1726,7 @@ function run(S, R, meta) {
         m.visible = a > 0.01;
       }
       if (T.lines) { T.lines.material.opacity = T.now; T.lines.visible = T.now > 0.01; }
+      for (const [sp] of T.labels) { sp.material.opacity = T.now; sp.visible = T.now > 0.01; }
       if (T.t.paintAlt) projUniforms.uMixB.value = T.now;
       if (T.t.spot) projUniforms.uSpotK.value = T.now;
       if (Math.abs(target - T.now) < 0.001) renderProjectorDepth();   // 淡出 / 淡入完了：重新判断哪些表面能照到原画
