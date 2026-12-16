@@ -838,9 +838,10 @@ const PAGES = {
         ${A.care.items.map(p => line(p)).join('')}
         <div class="about-credit">${line(A.credit)}
           ${links.length ? `<p class="about-links">${links.map(l => `<a href="${/^(https?:|mailto:)/.test(l.url) ? l.url : ROOT + l.url}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${head(l)}</a>`).join('')}</p>` : ''}</div>
-        ${A.analytics ? `<div class="about-note">${line(A.analytics)}</div>` : ''}
-        <div class="subscribe-slot" id="privacy-subscribe"></div>
+        ${A.analytics || A.subscribePrivacy ? `<div class="about-note" id="privacy-subscribe">${A.analytics ? line(A.analytics) : ''}${A.subscribePrivacy ? line(A.subscribePrivacy) : ''}</div>` : ''}
+        <div class="subscribe-slot"></div>
       </section>`;
+    if (location.hash === '#privacy-subscribe') requestAnimationFrame(() => { const el = document.getElementById('privacy-subscribe'); if (el) el.scrollIntoView({ block: 'center' }); });   // 订阅框的“随时退订”链接到这里
   },
 
   // ---------- 时间线：所有已开放和即将开放的作品，按年份排；顶部按画家筛选 ----------
@@ -1076,7 +1077,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   e.preventDefault(); goRandom(a.dataset.random || undefined);
 });
 
-// ---------- 订阅：每周一幅（data/site.json 的 newsletter.action 填了邮件服务的表单地址才显示） ----------
+// ---------- 订阅：新画通知（data/site.json 的 newsletter.action 填了邮件服务的表单地址才显示） ----------
 let siteConfigP = null;
 export const siteConfig = () => siteConfigP || (siteConfigP = fetch(ROOT + 'data/site.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({})));
 export function mountSubscribe(root = document) {
@@ -1089,14 +1090,14 @@ export function mountSubscribe(root = document) {
       if (!action) { slot.remove(); continue; }   // 还没设置邮件服务：整个订阅框不显示
       slot.innerHTML = `<form class="sub" action="${esc(action)}" method="post" target="_blank" novalidate>
         <div class="sub-text">
-          <p class="sub-eyebrow"><span>${ui('周日来信', 'The Sunday Letter')}<span class="sub-eyebrow-en"> · THE SUNDAY LETTER</span></span></p>
-          <p class="sub-title"><span class="zh">每周一幅，周日发到你的邮箱。</span><span class="en">One painting a week, every Sunday.</span></p>
+          <p class="sub-eyebrow"><span>${ui('新画通知', 'New paintings')}<span class="sub-eyebrow-en"> · NEW PAINTINGS</span></span></p>
+          <p class="sub-title"><span class="zh">有新画上线时，发邮件告诉你。</span><span class="en">Hear from us when a new painting opens.</span></p>
         </div>
         <div class="sub-form">
           <div class="sub-field"><input type="email" name="${esc(field)}" required autocomplete="email" data-ph-zh="你的邮箱" data-ph-en="Your email" data-ph-both="你的邮箱 · Your email" aria-label="Email" />
             <button class="sub-btn" type="submit"><span class="sub-btn-idle">${ui('订阅', 'Subscribe')}<span class="btn-en"> Subscribe</span></span><span class="sub-btn-busy">${ui('订阅中…', 'Sending…')}<span class="btn-en"> Sending</span></span></button></div>
           <p class="sub-error" role="alert" hidden>${ui('邮箱好像不完整，再看一下？', 'That email looks incomplete.')}<span class="btn-en"> · That email looks incomplete.</span></p>
-          <p class="sub-done" role="status" hidden><span class="sub-check" aria-hidden="true">✓</span><span>${N.confirm ? bi({ zh: '快去邮箱点一下确认链接，周日见。', en: 'Check your inbox to confirm — see you on Sunday.' }, ' ') : bi({ zh: '已订阅，周日见。', en: "You're in. See you on Sunday." }, ' ')}</span></p>
+          <p class="sub-done" role="status" hidden><span class="sub-check" aria-hidden="true">✓</span><span>${N.confirm ? bi({ zh: '快去邮箱点一下确认链接。', en: 'Check your inbox to confirm.' }, ' ') : bi({ zh: '已订阅。', en: "You're in." }, ' ')}</span></p>
           <p class="sub-note"><a href="${ROOT}about/#privacy-subscribe">${ui('不发广告，随时退订', 'No spam, unsubscribe anytime')}<span class="btn-en"> · No spam, unsubscribe anytime</span></a></p>
         </div></form>`;   // 样式见 style.css“订阅框”；状态：默认 / 聚焦 / 发送中（.busy）/ 出错（.err）/ 成功（.done）
       const f = slot.querySelector('form'), input = f.querySelector('input');
