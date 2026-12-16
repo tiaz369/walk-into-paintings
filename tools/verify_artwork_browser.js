@@ -178,7 +178,9 @@ async function checkViewport(browser, base, S, vp) {
   // 按钮文字：多数类型是 X.label；墙面褪色、淡出这类是两个选项按钮（X.options，第一个是“现在”，点最后一个打开，点第一个还原）
   const X = S.exclusive || S.compare;
   const opts = X && Array.isArray(X.options) ? X.options.filter(o => o.label && o.label.zh) : [];
-  const onLabel = X && X.label && X.label.zh ? X.label.zh : opts.length > 1 ? opts[opts.length - 1].label.zh : null;
+  // toggles：按钮上写的是每个开关自己的 label（不是 X.label），点第一个
+  const togLabel = X && X.type === 'toggles' && X.toggles && X.toggles[0] && X.toggles[0].label ? X.toggles[0].label.zh : null;
+  const onLabel = togLabel || (X && X.label && X.label.zh ? X.label.zh : opts.length > 1 ? opts[opts.length - 1].label.zh : null);
   const offLabel = !(X && X.label) && opts.length > 1 ? opts[0].label.zh : null;
   const findBtn = label => page.evaluateHandle(label => [...document.querySelectorAll('#tools button, #tools .btn, .ui button')].find(b => b.textContent.includes(label) && b.offsetParent), label);
   const findAnywhere = async label => {

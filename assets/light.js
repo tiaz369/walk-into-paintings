@@ -43,7 +43,7 @@ function buildDOM(S, R, meta) {
   const P = S.painting, L = S.label, E = S.ending, X = S.exclusive || {};
   const labelLine = { zh: [L.title.zh, L.artist.zh, L.date.zh, L.museum.zh].join(' · '), en: [L.title.en, L.artist.en, L.date.en, L.museum.en].join(' · ') };
   const imgLine = imageSourceHTML(L.source);
-  const REC = [['artist', '画家（生卒年）', 'Artist (dates)'], ['title', '画名', 'Title'], ['date', '年份', 'Date'],
+  const REC = [['artist', '画家（生卒年）', 'Artist (dates)'], ['title', '画名', 'Title'], ['fullTitle', '全名', 'Full title'], ['date', '年份', 'Date'],
     ['medium', '材质', 'Medium'], ['dimensions', '尺寸', 'Dimensions'], ['collection', '收藏地', 'Collection'], ['creditLine', '来源说明', 'Credit line']];   // 博物馆作品页只在“去现场看真迹”里出现
   const rec = S.record || {};
   const rows = REC.map(([k, zh, en]) => {
