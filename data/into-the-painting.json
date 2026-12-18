@@ -190,13 +190,13 @@
       {
         "id": "two",
         "name": {
-          "zh": "夏和冬 · 两幅",
-          "en": "Summer & Winter"
+          "zh": "任选两幅",
+          "en": "Any two paintings"
         },
         "price": "£29",
         "text": {
-          "zh": "同一只 TA，走进莫奈的两幅干草堆：夏末和雪景。",
-          "en": "The same one, stepping into two of Monet's stacks of wheat: end of summer, and snow."
+          "zh": "从 6 幅画里任选两幅，同一只宠物走进两幅画。推荐搭配：莫奈《干草堆》夏末 + 雪景。",
+          "en": "Choose any two of the six paintings for the same pet. Our suggestion: Monet's Stacks of Wheat, end of summer and snow."
         },
         "_payLink说明": "NexArt Ltd 用公司的 Stripe 账户开通 Payment Link 后，把这里换成真实网址（https://buy.stripe.com/…）。以 #STRIPE_ 开头时，按钮显示“即将开放”，不能点。",
         "payLink": "#STRIPE_PAYMENT_LINK_29"
