@@ -123,7 +123,7 @@ def head(path, title, desc, image, image_alt, up, scene=False):
   <meta property="og:image" content="{img}" />
   <meta property="og:image:secure_url" content="{img}" />
   <meta property="og:image:type" content="{mime}" />
-  <meta property="og:image:alt" content="{e(image_alt)}" />{OG_SIZE if image == OG_HOME else ''}
+  <meta property="og:image:alt" content="{e(image_alt)}" />{OG_SIZE if image in OG_1200 else ''}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{e(title)}" />
   <meta name="twitter:description" content="{e(desc)}" />
@@ -145,6 +145,8 @@ def head(path, title, desc, image, image_alt, up, scene=False):
 import hashlib
 CSS_V = hashlib.md5(open(os.path.join(ROOT, 'assets/style.css'), 'rb').read()).hexdigest()[:8]   # 样式改了，网址就变，浏览器不会用旧的缓存
 OG_HOME = 'assets/og-share-4.jpg'   # tools/make_og.py 生成
+OG_ITP = 'into-the-painting/og.jpg'   # “走进画里的你”页的分享图：sample-1.jpg 居中裁成 1200×630
+OG_1200 = (OG_HOME, OG_ITP)   # 这些图是 1200×630，写上宽高
 OG_SIZE = '\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />'
 OG_HOME_ALT = "梵高《阿尔勒的卧室》、维米尔《戴珍珠耳环的少女》、梵高《向日葵》 · Vincent van Gogh, The Bedroom; Johannes Vermeer, Girl with a Pearl Earring; Vincent van Gogh, Sunflowers"
 def page(path, title, desc, static, script, image=OG_HOME, image_alt=OG_HOME_ALT, scene=False, up=None, noindex=False):
@@ -311,7 +313,8 @@ def itp_static():
             + '<h2>' + e(both(ITP['faq']['heading'])) + '</h2>' + ''.join(f'<h3>{e(both(f["q"]))}</h3>' + para(f['a']) for f in ITP['faq']['items'])
             + (f'<h2>{e(both(ITP["contact"]["label"]))}</h2><p><a href="mailto:{e(ITP["contact"]["email"])}">{e(ITP["contact"]["email"])}</a></p>' if ITP.get('contact') else '')
             + (para(itp_seller()) if ITP.get('seller') else '') + para(ITP['disclaimer']))
-PAGES.append(page('into-the-painting/', T(ITP['title']['zh'], ITP['title']['en']), both(ITP['subtitle'], ' '), itp_static(), site_script('../', 'into-the-painting')))
+PAGES.append(page('into-the-painting/', T(ITP['title']['zh'], ITP['title']['en']), both(ITP['subtitle'], ' '), itp_static(), site_script('../', 'into-the-painting'),
+                   image=OG_ITP, image_alt=both(ITP['sample']['alt'], ' · ')))
 
 # ---------- 生平（画家页）和时间线 ----------
 def year_of(s):
