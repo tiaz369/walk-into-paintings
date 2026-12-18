@@ -24,6 +24,8 @@ export function bi(o, sep = ' · ') {
   return esc(o.zh || o.en || '');
 }
 // 界面上的短标签：中文/双语 显示中文，EN 显示英文
+// 首页“走进画里的你”细横幅：伦敦时间 2026-12-28 23:59 之后自动不显示（12 月伦敦是 GMT，等于 UTC）
+const ITP_BANNER_END = Date.parse('2026-12-28T23:59:59Z');
 export const ui = (zh, en) => `<span class="zh">${esc(zh)}</span><span class="en-ui">${escItalic(en)}</span>`;
 // 图片说明：{ zh, en } → alt 属性（切换语言时自动换）
 export const altAttr = o => `alt="${esc(textOf(o, lang))}" data-alt-zh="${esc(textOf(o, 'zh'))}" data-alt-en="${esc(textOf(o, 'en'))}"`;
@@ -561,6 +563,7 @@ const PAGES = {
           <div class="label">${labelOf(R, pick)}${pick.imageSource ? '<br>' + imageSourceHTML(pick.imageSource) : ''}</div>
         </div>
       </section>
+      ${Date.now() <= ITP_BANNER_END ? `<div class="wrap itp-banner-wrap"><a class="btn itp-banner" href="${ROOT}into-the-painting/" data-track="itp-home-banner">${ui('🎄 把你的宠物送进一幅名画 · 圣诞 12/21、新年 12/28 截单 →', '🎄 Put your pet in a famous painting · Order by 21 Dec for Christmas, 28 Dec for New Year →')}</a></div>` : ''}
 
       ${(l => l ? `<section class="section wrap" id="continue"><h2>${ui('继续你的旅程', 'Continue your journey')}</h2>
         <a class="continue-card" href="${sceneUrl(l)}"><span class="continue-pic"><img src="${ROOT + l.cover}" ${altAttr(l.title)} />${typeTag(l)}</span>

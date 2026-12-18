@@ -868,6 +868,9 @@ body.lang-both .pass-group h3 > .en { display: inline; font-size: .7em; margin-l
 .stamp-note.show { opacity: 1; }
 .itp-line { margin: 18px 0 0; text-align: center; font-size: 13px; }   /* 场景结尾订阅框下面的一行小字链接（把宠物送进画里，只在白名单场景） */
 .itp-line a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.itp-banner-wrap { padding-top: 16px; padding-bottom: 16px; }   /* 首页首屏下面的细横幅（走进画里的你，到期自动不显示） */
+.itp-banner { display: block; text-align: center; white-space: normal; border-color: var(--accent); }
+.itp-banner:hover { border-color: var(--ink); }
 .stamp-note a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }   /* 文字用正文颜色：有的系列主色很浅（阿尔勒的黄），直接做文字颜色对比度不够（X1） */
 
 /* 独家发现“黑白”（grayscale）：3D 画面、原画叠加和对照原画都变成黑白 */
