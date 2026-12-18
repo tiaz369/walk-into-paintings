@@ -31,16 +31,16 @@
     },
     "items": [
       {
-        "zh": "发照片",
-        "en": "Send a photo"
+        "zh": "选画并付款",
+        "en": "Choose a painting and pay"
       },
       {
-        "zh": "选一幅画",
-        "en": "Choose a painting"
+        "zh": "回复邮件，发来宠物照片",
+        "en": "Reply to our email with a photo of your pet"
       },
       {
-        "zh": "收到入画图、10 秒“走进去”视频和双语小故事",
-        "en": "Receive the picture, a 10-second “walk-in” video and a short bilingual story"
+        "zh": "48 小时内收到预览，确认后收到高清图、手机壁纸、中英小故事卡和 10 秒视频",
+        "en": "Get a preview within 48 hours, then the high-res picture, phone wallpaper, bilingual story card and 10-second video"
       }
     ]
   },
@@ -122,18 +122,6 @@
           "zh": "公有领域（馆方开放资源）",
           "en": "Public domain (museum open access)"
         }
-      },
-      {
-        "scene": "milkmaid",
-        "open": false,
-        "year": {
-          "zh": "约1660年",
-          "en": "c. 1660"
-        },
-        "license": {
-          "zh": "公有领域（Wikimedia Commons PD-Art）",
-          "en": "Public domain (Wikimedia Commons PD-Art)"
-        }
       }
     ],
     "soon": {
@@ -209,8 +197,8 @@
     "_quota说明": "名额是写死的数字，不是自动倒数。改数字就改 quota。",
     "quota": 66,
     "quotaLine": {
-      "zh": "每一单都由我逐单制作和检查，圣诞和新年前一共只接 {n} 单。",
-      "en": "Each order is made and checked by me, one by one. Only {n} orders in total before Christmas and New Year."
+      "zh": "每一幅都单独定制、逐张检查，圣诞和新年一共只接 {n} 单。",
+      "en": "Each one is made to order and checked one by one. Only {n} orders across Christmas and New Year."
     }
   },
   "upload": {
