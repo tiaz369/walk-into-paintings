@@ -190,27 +190,27 @@
       {
         "id": "two",
         "name": {
-          "zh": "夏和冬 · 两幅",
-          "en": "Summer & Winter"
+          "zh": "任选两幅",
+          "en": "Any two paintings"
         },
         "price": "£29",
         "text": {
-          "zh": "同一只 TA，走进莫奈的两幅干草堆：夏末和雪景。",
-          "en": "The same one, stepping into two of Monet's stacks of wheat: end of summer, and snow."
+          "zh": "从 6 幅画里任选两幅，同一只宠物走进两幅画。推荐搭配：莫奈《干草堆》夏末 + 雪景。",
+          "en": "Choose any two of the six paintings for the same pet. Our suggestion: Monet's Stacks of Wheat, end of summer and snow."
         },
         "_payLink说明": "NexArt Ltd 用公司的 Stripe 账户开通 Payment Link 后，把这里换成真实网址（https://buy.stripe.com/…）。以 #STRIPE_ 开头时，按钮显示“即将开放”，不能点。",
         "payLink": "#STRIPE_PAYMENT_LINK_29"
       }
     ],
     "includes": {
-      "zh": "都包含：高清入画图（可打印）、手机壁纸、中英小故事卡、10 秒“走进去”视频。圣诞只做数字版，不卖带框。",
-      "en": "Both include: a high-resolution picture (printable), a phone wallpaper, a bilingual story card and a 10-second “walk-in” video. Digital only for Christmas; no framed prints."
+      "zh": "都包含：高清入画图（可打印）、手机壁纸、中英小故事卡、10 秒“走进去”视频。圣诞和新年只做数字版，不卖带框。",
+      "en": "Both include: a high-resolution picture (printable), a phone wallpaper, a bilingual story card and a 10-second “walk-in” video. Digital only for Christmas and New Year; no framed prints."
     },
     "_quota说明": "名额是写死的数字，不是自动倒数。改数字就改 quota。",
     "quota": 66,
     "quotaLine": {
-      "zh": "每一单都由我逐单制作和检查，圣诞前只接 {n} 单。",
-      "en": "Each order is made and checked by me, one by one. Only {n} orders before Christmas."
+      "zh": "每一单都由我逐单制作和检查，圣诞和新年前一共只接 {n} 单。",
+      "en": "Each order is made and checked by me, one by one. Only {n} orders before Christmas and New Year."
     }
   },
   "upload": {
@@ -274,12 +274,12 @@
     "_说明": "原文，不要改意思。",
     "items": [
       {
-        "zh": "付款后 48 小时内收到预览，圣诞单最晚 12 月 20 日交付。可以免费修改 1 次，之后每次 £5（示意价）。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
-        "en": "You'll receive a preview within 48 hours of payment. Christmas orders are delivered by 20 December at the latest. One free edit, then £5 each (indicative). No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
+        "zh": "收到照片后 48 小时内收到预览。圣诞单 12 月 21 日（周一）23:59 前下单，12 月 24 日前交付；新年单 12 月 28 日（周一）23:59 前下单，12 月 31 日前交付。可以免费修改 1 次，之后每次 £5。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
+        "en": "You'll receive a preview within 48 hours of receiving your photo. Christmas orders: order by Monday 21 December, 23:59, delivered by 24 December. New Year orders: order by Monday 28 December, 23:59, delivered by 31 December. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
       },
       {
-        "zh": "圣诞单 12 月 16 日（周三）23:59 前下单。只做数字版。",
-        "en": "Christmas orders by Wednesday 16 December, 23:59. Digital only."
+        "zh": "圣诞单 12 月 21 日（周一）23:59 前下单，12 月 24 日前交付；新年单 12 月 28 日（周一）23:59 前下单，12 月 31 日前交付。只做数字版。",
+        "en": "Christmas orders: order by Monday 21 December, 23:59, delivered by 24 December. New Year orders: order by Monday 28 December, 23:59, delivered by 31 December. Digital only."
       }
     ]
   },
@@ -315,8 +315,8 @@
           "en": "What if it doesn't look like them?"
         },
         "a": {
-          "zh": "付款后 48 小时内收到预览，圣诞单最晚 12 月 20 日交付。可以免费修改 1 次，之后每次 £5（示意价）。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
-          "en": "You'll receive a preview within 48 hours of payment. Christmas orders are delivered by 20 December at the latest. One free edit, then £5 each (indicative). No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
+          "zh": "收到照片后 48 小时内收到预览。圣诞单 12 月 21 日（周一）23:59 前下单，12 月 24 日前交付；新年单 12 月 28 日（周一）23:59 前下单，12 月 31 日前交付。可以免费修改 1 次，之后每次 £5。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
+          "en": "You'll receive a preview within 48 hours of receiving your photo. Christmas orders: order by Monday 21 December, 23:59, delivered by 24 December. New Year orders: order by Monday 28 December, 23:59, delivered by 31 December. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
         }
       },
       {
@@ -341,12 +341,22 @@
       },
       {
         "q": {
-          "zh": "圣诞前能收到吗？",
-          "en": "Will it arrive before Christmas?"
+          "zh": "圣诞或新年前能收到吗？",
+          "en": "Will it arrive before Christmas or New Year?"
         },
         "a": {
-          "zh": "12 月 16 日（周三）23:59 前下单，最晚 12 月 20 日交付。也可以选择在圣诞节早上发到收礼人的邮箱。",
-          "en": "Order by Wednesday 16 December, 23:59, and it will be delivered by 20 December at the latest. We can also send it to the recipient's email on Christmas morning."
+          "zh": "圣诞单 12 月 21 日（周一）23:59 前下单，12 月 24 日前交付；新年单 12 月 28 日（周一）23:59 前下单，12 月 31 日前交付。也可以在圣诞节或元旦早上发到收礼人的邮箱。",
+          "en": "Christmas orders: order by Monday 21 December, 23:59, delivered by 24 December. New Year orders: order by Monday 28 December, 23:59, delivered by 31 December. We can also send it to the recipient's email on Christmas morning or New Year's Day morning."
+        }
+      },
+      {
+        "q": {
+          "zh": "想送好几个人，可以一起买吗？",
+          "en": "Can I buy several as gifts for different people?"
+        },
+        "a": {
+          "zh": "可以，每只宠物请单独下一单，这样每份都能选自己的画、写自己的名字。",
+          "en": "Yes. Please place one order per pet, so each one gets its own painting and name."
         }
       }
     ]
