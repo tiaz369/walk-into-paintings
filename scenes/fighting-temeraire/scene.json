@@ -62,8 +62,8 @@
     "en": "Step into the painting"
   },
   "hint": {
-    "zh": "电脑：WASD 走动，拖动鼠标转视角<br>手机：左下摇杆走动，拖动屏幕转视角<br>点一下无畏号、它的船身下部、拖船、太阳、月亮和脚下的水面看介绍 · 点“把太阳放到西边”看看 · 地上发光的圆点 = 透纳的视角",
-    "en": "Desktop: WASD to walk, drag to look around<br>Phone: joystick to walk, drag to look around<br>Tap the Temeraire, her lower hull, the tug, the sun, the moon and the water at your feet to learn more · Tap “Move the sun to the west” · The glowing circle = Turner's viewpoint"
+    "zh": "电脑：WASD 走动，拖动鼠标转视角<br>手机：左下摇杆走动，拖动屏幕转视角<br>点一下无畏号、它的船身下部、拖船、太阳、月亮和脚下的水面看介绍 · 点“东边和西边在哪？”看看 · 地上发光的圆点 = 透纳的视角",
+    "en": "Desktop: WASD to walk, drag to look around<br>Phone: joystick to walk, drag to look around<br>Tap the Temeraire, her lower hull, the tug, the sun, the moon and the water at your feet to learn more · Tap “Where are east and west?” · The glowing circle = Turner's viewpoint"
   },
   "viewpoint": {
     "_说明": "画家视角：河面上略高的位置（眼睛约 3 米），往上看一点，让水天线落在画面 74.5%。按原画估算。",
@@ -320,8 +320,8 @@
     },
     "tug": {
       "title": {
-        "zh": "只有一艘拖船",
-        "en": "Only one tug"
+        "zh": "只有一艘在拉",
+        "en": "Only one pulling"
       },
       "text": {
         "zh": "当年是两艘蒸汽拖船花了两天把它拉上来，画里只有一艘在拉它，另一艘远远地落在后面。透纳还把拖船的黑烟囱放在桅杆前面，而不是后面。",
@@ -555,8 +555,8 @@
       {
         "id": "west",
         "label": {
-          "zh": "把太阳放到西边",
-          "en": "Move the sun to the west"
+          "zh": "东边和西边在哪？",
+          "en": "Where are east and west?"
         },
         "lines": [
           [
