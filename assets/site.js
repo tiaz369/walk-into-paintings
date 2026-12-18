@@ -797,12 +797,13 @@ const PAGES = {
         <h1>${H(D.title)}</h1>${p(D.subtitle, 'itp-sub')}
         ${S.image ? `<figure class="itp-sample"><img src="${ROOT + S.image}" ${altAttr(S.alt)} /><figcaption>${h(S.caption)}</figcaption></figure>`
           : `<div class="itp-sample itp-sample-empty">${h(S.placeholder)}</div>`}
+        <p class="itp-jump"><a class="btn primary" href="#itp-versions" data-track="itp-jump-order">${ui('选版本 · 下单', 'Choose & order')} ↓</a></p>
       </section>
       <section><h2>${H(D.steps.heading)}</h2><ol class="itp-steps">${D.steps.items.map(x => `<li>${h(x)}</li>`).join('')}</ol></section>
       <section><h2>${H(PT.heading)}</h2><div class="itp-pics">${pics}</div>
         <h3>${H(PT.who.heading)}</h3>
         <div class="seg itp-who" role="group"><button class="on" aria-pressed="true">${H(PT.who.pet)}</button><button disabled aria-disabled="true" title="${esc(PT.who.personSoon.en)}">${H(PT.who.person)} · ${H(PT.who.personSoon)}</button></div></section>
-      <section><h2>${H(V.heading)}</h2><div class="itp-vers">${vers}</div>${p(V.includes)}${p(quota(V.quotaLine), 'itp-quota')}</section>
+      <section id="itp-versions"><h2>${H(V.heading)}</h2><div class="itp-vers">${vers}</div>${p(V.includes)}${p(quota(V.quotaLine), 'itp-quota')}</section>
       <section><h2>${H(D.upload.heading)}</h2><ul class="itp-list">${D.upload.items.map(x => `<li>${h(x)}</li>`).join('')}</ul></section>
       <section id="itp-checkout"><h2>${H(C.heading)}</h2>
         ${C.boxes.map((b, i) => `<label class="itp-check"><input type="checkbox" id="itpBox${i}" /> <span>${h(b)}</span></label>`).join('')}
@@ -821,6 +822,12 @@ const PAGES = {
       main.querySelector('#itpTick').classList.toggle('ok', ok);
     };
     boxes.forEach(b => b.addEventListener('change', sync)); sync();
+    // 首屏“选版本 · 下单 ↓”：平滑滚到“选版本”（系统设置了减少动画时直接跳过去）
+    main.querySelector('.itp-jump a').addEventListener('click', e => {
+      e.preventDefault();
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      main.querySelector('#itp-versions').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    });
     pays.forEach(a => a.addEventListener('click', e => {
       if (a.classList.contains('is-locked')) { e.preventDefault(); main.querySelector('#itpTick').classList.add('flash'); return; }
       track('itp-pay-click'); track('itp-pay-click-' + a.dataset.ver);
