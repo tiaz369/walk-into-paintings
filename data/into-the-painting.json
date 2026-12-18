@@ -348,6 +348,16 @@
           "zh": "圣诞单 12 月 21 日（周一）23:59 前下单，12 月 24 日前交付；新年单 12 月 28 日（周一）23:59 前下单，12 月 31 日前交付。也可以在圣诞节或元旦早上发到收礼人的邮箱。",
           "en": "Christmas orders: order by Monday 21 December, 23:59, delivered by 24 December. New Year orders: order by Monday 28 December, 23:59, delivered by 31 December. We can also send it to the recipient's email on Christmas morning or New Year's Day morning."
         }
+      },
+      {
+        "q": {
+          "zh": "想送好几个人，可以一起买吗？",
+          "en": "Can I buy several as gifts for different people?"
+        },
+        "a": {
+          "zh": "可以，每只宠物请单独下一单，这样每份都能选自己的画、写自己的名字。",
+          "en": "Yes. Please place one order per pet, so each one gets its own painting and name."
+        }
       }
     ]
   },
