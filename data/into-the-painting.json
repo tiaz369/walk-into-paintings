@@ -329,6 +329,16 @@
       },
       {
         "q": {
+          "zh": "想要的画不在这 6 幅里？",
+          "en": "Want a painting that isn't listed?"
+        },
+        "a": {
+          "zh": "下单前发邮件到 hello@walkintopaintings.com，告诉我们画名。我们会先确认这幅画的图片能不能用、适不适合放进宠物，再回复你。不是每幅画都能做。",
+          "en": "Email hello@walkintopaintings.com with the painting's name before you order. We'll check whether we can use the image and whether your pet will fit into the scene, then get back to you. Not every painting will work."
+        }
+      },
+      {
+        "q": {
           "zh": "圣诞或新年前能收到吗？",
           "en": "Will it arrive before Christmas or New Year?"
         },
