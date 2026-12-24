@@ -1,0 +1,727 @@
+{
+  "_说明": "雨、蒸汽和速度——大西部铁路（户外，完整版）。所有事实文字照 2026-12-24 的研究包原样用。几何照原画摆（做法同《被拖去解体的战舰无畏号》）：我们在河面上方约 20 米、铁路桥左边一点的空中朝东看；视平线在画面上方 51.5%，镜头 40°。桥面高 10 米，从近处右下（约 28 米）斜着伸向远处；火车头在桥上约 102 米，车厢在它后面；左边老公路桥约 189 米；右边田野和犁地的人约 250 米；最远处一块挡板（300 米）接住天空和雨幕。只求从画家视角看完全对齐。",
+  "id": "rain-steam-speed",
+  "variant": "outdoor",
+  "lighting": {
+    "_说明": "光线设定（只用于渲染，不显示）：雨天，云里透出的光",
+    "type": "overcast",
+    "label": {
+      "zh": "雨中透出的光",
+      "en": "Light breaking through rain"
+    }
+  },
+  "links": {
+    "_说明": "与其他场景的衔接（一览）。结尾：透纳《被拖去解体的战舰无畏号》（同一位画家、同一个 40 号展厅；旧帆船和新蒸汽）、康斯特布尔《干草车》（同一个展厅，同一时代的英国风景）、莫奈《圣拉扎尔火车站》（另一位画家眼里的蒸汽火车）。",
+    "doors": [],
+    "cards": [],
+    "end": [
+      "fighting-temeraire",
+      "hay-wain",
+      "gare-saint-lazare"
+    ]
+  },
+  "painting": {
+    "image": "images/rain-steam-speed.jpg",
+    "width": 1280,
+    "height": 956,
+    "alt": {
+      "zh": "透纳《雨、蒸汽和速度——大西部铁路》1844，伦敦国家美术馆",
+      "en": "J.M.W. Turner, Rain, Steam, and Speed – The Great Western Railway, 1844, The National Gallery, London"
+    }
+  },
+  "projection": true,
+  "label": {
+    "_说明": "展签：画名、画家、年份、收藏地",
+    "title": {
+      "zh": "雨、蒸汽和速度——大西部铁路",
+      "en": "Rain, Steam, and Speed – The Great Western Railway"
+    },
+    "artist": {
+      "zh": "透纳",
+      "en": "J.M.W. Turner"
+    },
+    "date": {
+      "zh": "1844年",
+      "en": "1844"
+    },
+    "museum": {
+      "zh": "伦敦国家美术馆",
+      "en": "The National Gallery, London"
+    },
+    "source": {
+      "zh": "Wikimedia Commons，公有领域（PD-Art）",
+      "en": "Wikimedia Commons, public domain (PD-Art)"
+    }
+  },
+  "hook": {
+    "zh": "火车前面的铁轨上，有一只兔子在跑，可你几乎看不见它。",
+    "en": "On the tracks ahead of the train, a hare is running, but you can barely see it."
+  },
+  "enter": {
+    "zh": "走进画里",
+    "en": "Step into the painting"
+  },
+  "hint": {
+    "zh": "电脑：WASD 走动，拖动鼠标转视角<br>手机：左下摇杆走动，拖动屏幕转视角<br>点一下火车头、车厢、铁路桥、左边的旧桥、右边的田野和桥下的河面看介绍 · 点“兔子在哪？”看看 · 地上发光的圆点 = 透纳的视角",
+    "en": "Desktop: WASD to walk, drag to look around<br>Phone: joystick to walk, drag to look around<br>Tap the engine, the wagons, the viaduct, the old bridge on the left, the field on the right and the river below to learn more · Tap “Where is the hare?” · The glowing circle = Turner's viewpoint"
+  },
+  "viewpoint": {
+    "_说明": "画家视角：河面上方约 20 米的空中，几乎平视，让视平线落在画面 51.5%。按原画估算。",
+    "x": 0,
+    "z": 0,
+    "eye": 20.0,
+    "yaw": 0,
+    "pitch": 0.011,
+    "fov": 40,
+    "text": {
+      "zh": "从这里看，就是画里的样子。",
+      "en": "From here, you see what the painting sees."
+    }
+  },
+  "ambience": "rain-viaduct",
+  "colors": {
+    "line": "#3a3028",
+    "water": "#b8ab88",
+    "ground": "#b8ab88",
+    "sky": "#cfc6ae",
+    "haze": "#c8bea2",
+    "viaduct": "#7a5a40",
+    "engine": "#2a2420",
+    "funnel": "#1a1614",
+    "wagon": "#4a3a30",
+    "bridge": "#d8d0bc",
+    "field": "#b8a878",
+    "hare": "#7a6a58"
+  },
+  "room": {
+    "_说明": "户外：ground 是河面，bounds 是可以走动的范围（米，[x最小, x最大, z最小, z最大]）。",
+    "kind": "outdoor",
+    "ground": [
+      -300,
+      300,
+      -310,
+      30
+    ],
+    "bounds": [
+      -6,
+      6,
+      -12,
+      4
+    ],
+    "groundCard": "old-bridge",
+    "skyCard": "viaduct",
+    "skyRadius": 330,
+    "projectFar": 340,
+    "walkSpeed": 0.8
+  },
+  "objects": [
+    {
+      "type": "surface",
+      "card": "old-bridge",
+      "_": "泰晤士河的河面（原画投影上去）；左下角的小船在河面上（原画约 0.14, 0.79）",
+      "pts": [
+        [
+          -300,
+          0.01,
+          20
+        ],
+        [
+          -300,
+          0.01,
+          -305
+        ],
+        [
+          300,
+          0.01,
+          -305
+        ],
+        [
+          300,
+          0.01,
+          20
+        ]
+      ],
+      "color": "water"
+    },
+    {
+      "type": "boxes",
+      "card": "viaduct",
+      "x": 7,
+      "z": -30,
+      "rot": -0.0997,
+      "_": "梅登黑德铁路桥：桥面高 10 米、宽 13 米（只做一层薄薄的桥面），从画面底边（约 30 米）斜着伸向远处（原画右下角到中间）；近端放在画面底边，免得画外露出一大块没贴画的桥",
+      "boxes": [
+        [
+          13,
+          1.5,
+          250,
+          "viaduct",
+          0,
+          9.25,
+          -125,
+          "ground"
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "engine",
+      "x": 17,
+      "z": -102,
+      "y": 10,
+      "rot": -0.0997,
+      "_": "火车头和烟囱（原画约 0.64–0.69，烟囱顶 0.54，车底 0.65）",
+      "boxes": [
+        [
+          5,
+          5,
+          8,
+          "engine",
+          0,
+          2.5,
+          -4
+        ],
+        [
+          1.0,
+          3.2,
+          1.0,
+          "funnel",
+          0,
+          6.6,
+          -1.2
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "wagons",
+      "x": 14,
+      "z": -112,
+      "y": 10,
+      "rot": -0.0997,
+      "_": "火车头后面的敞开车厢（原画约 0.57–0.64）",
+      "boxes": [
+        [
+          4,
+          3.5,
+          70,
+          "wagon",
+          0,
+          1.75,
+          -35
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "old-bridge",
+      "x": -75,
+      "z": -189,
+      "_": "左边远处带拱的老公路桥（原画约 0–0.2，0.59–0.66）",
+      "boxes": [
+        [
+          50,
+          9.6,
+          8,
+          "bridge",
+          0,
+          4.8,
+          -4
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "plough",
+      "x": 90,
+      "z": -250,
+      "_": "右边的田野和犁地的人（原画约 0.8–0.97，0.58–0.62）",
+      "boxes": [
+        [
+          50,
+          8,
+          20,
+          "field",
+          0,
+          4,
+          -10
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "hare",
+      "x": 13.2,
+      "z": -68,
+      "y": 10,
+      "_": "兔子：铁轨中段、火车前方的一小块点击区域（原画约 0.70, 0.715，按原画估的位置）",
+      "boxes": [
+        [
+          4,
+          2,
+          4,
+          "hare",
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "boxes",
+      "card": "viaduct",
+      "x": 0,
+      "z": -300,
+      "_": "最远处的挡板：接住天空、雨幕和远处的伦敦方向",
+      "boxes": [
+        [
+          440,
+          215,
+          1,
+          "haze",
+          0,
+          107,
+          0
+        ]
+      ]
+    }
+  ],
+  "cards": {
+    "hare": {
+      "title": {
+        "zh": "几乎消失的兔子",
+        "en": "The vanishing hare"
+      },
+      "text": {
+        "zh": "火车前面的铁轨上有一只兔子，是透纳很晚才轻轻画上去的，颜料变旧后几乎看不见了。1859 年罗伯特·布兰达德刻的版画里，它反而清清楚楚。",
+        "en": "A hare runs along the track ahead of the train. Turner brushed it in lightly at a late stage, and as the paint aged it almost disappeared, though it shows up clearly in Robert Brandard's 1859 engraving."
+      }
+    },
+    "engine": {
+      "title": {
+        "zh": "只有三小团蒸汽",
+        "en": "Just three puffs of steam"
+      },
+      "text": {
+        "zh": "这是一台“萤火虫”级火车头。烟囱只冒出三小团蒸汽，因为 1844 年的火车头冒的蒸汽比后来的少得多。",
+        "en": "The engine is a ‘Firefly’ class locomotive. Only three small puffs come from its funnel, because engines in 1844 gave off far less steam than later ones."
+      }
+    },
+    "wagons": {
+      "title": {
+        "zh": "最便宜的座位",
+        "en": "The cheapest seats"
+      },
+      "text": {
+        "zh": "火车头后面拉的是敞开的车厢，坐的是买最便宜车票的乘客。下雨天，他们就这样坐在雨里。",
+        "en": "Behind the engine are open wagons for passengers on the cheapest fares. On a day like this, they rode out in the rain."
+      }
+    },
+    "viaduct": {
+      "title": {
+        "zh": "布鲁内尔的新桥",
+        "en": "Brunel's new bridge"
+      },
+      "text": {
+        "zh": "火车正开过梅登黑德高架桥，它由工程师布鲁内尔设计，1838 年完工，1839 年 7 月通车。我们朝东望向伦敦，火车却是向西朝我们开来。",
+        "en": "The train is crossing the Maidenhead Viaduct, designed by the engineer Isambard Kingdom Brunel, finished in 1838 and opened in July 1839. We are looking east towards London, while the train heads west, towards us."
+      }
+    },
+    "old-bridge": {
+      "title": {
+        "zh": "旧桥和小船",
+        "en": "The old bridge and the boat"
+      },
+      "text": {
+        "zh": "左边带拱的是泰勒设计的公路桥，建于 18 世纪 70 年代。桥下的河面上，还有一条小船。",
+        "en": "The arched bridge on the left is Taylor's road bridge, built in the 1770s. On the river below it, there is a small boat."
+      }
+    },
+    "plough": {
+      "title": {
+        "zh": "慢慢犁地的人",
+        "en": "A slow plough"
+      },
+      "text": {
+        "zh": "画面右边，有人赶着马在犁地，几乎看不出来，和飞驰的火车形成对比。画家莱斯利曾把它和一首叫《加速犁吧》（Speed the Plough）的舞曲联系起来，这也许影响了透纳对“速度”的想法。",
+        "en": "On the right, barely visible, a man drives a horse-drawn plough, in contrast to the racing train. The painter George Leslie linked it to a dance tune called ‘Speed the Plough’, which may have shaped Turner's idea of ‘speed’."
+      }
+    }
+  },
+  "ending": {
+    "unlockAfter": 3,
+    "acts": [
+      {
+        "image": "images/rain-steam-speed.jpg",
+        "alt": {
+          "zh": "透纳《雨、蒸汽和速度——大西部铁路》1844，伦敦国家美术馆",
+          "en": "J.M.W. Turner, Rain, Steam, and Speed – The Great Western Railway, 1844, The National Gallery, London"
+        },
+        "caption": {
+          "zh": "1844年 · 伦敦国家美术馆",
+          "en": "1844 · The National Gallery, London"
+        },
+        "kicker": "ACT I",
+        "title": {
+          "zh": "第一幕 · 新的速度",
+          "en": "A new speed"
+        },
+        "text": {
+          "zh": "1844 年，大西部铁路的火车平均每小时跑大约 33 英里；在像这座高架桥这样又长又平的路段，可能跑到每小时 60 英里左右。透纳把这种前所未有的速度，画进了一场雨里。",
+          "en": "In 1844, Great Western Railway trains ran at about 33 miles an hour on average; on long, level stretches like this viaduct, they could reach about 60. Turner put this new kind of speed into a rainstorm."
+        }
+      },
+      {
+        "kicker": "ACT II",
+        "title": {
+          "zh": "第二幕 · “最疯狂，也最壮丽”",
+          "en": "“The most insane and the most magnificent”"
+        },
+        "text": {
+          "zh": "同一年，这幅画在伦敦皇家美术学院展出，那时透纳快 70 岁了。《晨报》说，在他当年展出的七幅画里，这幅是“最疯狂，也最壮丽的”。",
+          "en": "That same year the painting was shown at the Royal Academy in London, when Turner was nearly 70. The *Morning Chronicle* called it “the most insane and the most magnificent” of the seven works he showed that year."
+        }
+      },
+      {
+        "kicker": "ACT III",
+        "title": {
+          "zh": "第三幕 · 车窗外的老人",
+          "en": "The man at the window"
+        },
+        "text": {
+          "zh": "多年后，一位女士回忆，她在火车上看到一位老先生把头伸出窗外，在雨里看了好几分钟，她认为那就是透纳。这个故事很有名，但没有被证实。透纳去世后把这幅画留给了国家，1856 年起它就属于伦敦国家美术馆。",
+          "en": "Years later, a woman recalled seeing an old gentleman on a train lean out of the window into the rain for several minutes, and believed he was Turner. The story is famous, but it has never been proven. Turner left the painting to the nation, and it has belonged to the National Gallery since 1856."
+        }
+      }
+    ],
+    "final": {
+      "zh": "新的速度从雨里冲出来，旁边的田野还在慢慢地犁。",
+      "en": "A new speed bursts out of the rain, while the field beside it is still ploughed slowly."
+    },
+    "versions": [],
+    "museums": [
+      "national-gallery"
+    ],
+    "exit": [
+      {
+        "scene": "fighting-temeraire",
+        "href": "../fighting-temeraire/",
+        "label": {
+          "zh": "透纳《被拖去解体的战舰无畏号》：同一位画家、同一个 40 号展厅；旧帆船和新蒸汽",
+          "en": "Turner's The Fighting Temeraire: same painter, same Room 40; old sail and new steam"
+        }
+      },
+      {
+        "scene": "hay-wain",
+        "href": "../hay-wain/",
+        "label": {
+          "zh": "康斯特布尔《干草车》：同一个展厅，同一时代的英国风景",
+          "en": "Constable's The Hay Wain: same room, English landscape of the same time"
+        }
+      },
+      {
+        "scene": "gare-saint-lazare",
+        "href": "../gare-saint-lazare/",
+        "label": {
+          "zh": "莫奈《圣拉扎尔火车站》：另一位画家眼里的蒸汽火车",
+          "en": "Monet's The Saint-Lazare Station: a steam train through another painter's eyes"
+        }
+      }
+    ]
+  },
+  "record": {
+    "_说明": "作品档案表：照研究包（伦敦国家美术馆作品页）。",
+    "artist": {
+      "zh": "约瑟夫·马洛德·威廉·透纳（1775–1851）",
+      "en": "Joseph Mallord William Turner (1775–1851)"
+    },
+    "title": {
+      "zh": "雨、蒸汽和速度——大西部铁路",
+      "en": "Rain, Steam, and Speed – The Great Western Railway"
+    },
+    "date": {
+      "zh": "1844年",
+      "en": "1844"
+    },
+    "medium": {
+      "zh": "布面油画",
+      "en": "Oil on canvas"
+    },
+    "dimensions": {
+      "zh": "91 × 121.8 厘米",
+      "en": "91 × 121.8 cm"
+    },
+    "collection": {
+      "zh": "伦敦国家美术馆（编号 NG538），1856 年透纳遗赠",
+      "en": "The National Gallery, London (NG538), Turner Bequest, 1856"
+    },
+    "url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-rain-steam-and-speed-the-great-western-railway"
+  },
+  "zoom": {
+    "image": "images/rain-steam-speed.jpg"
+  },
+  "reading": {
+    "items": [
+      {
+        "title": {
+          "zh": "伦敦国家美术馆：雨、蒸汽和速度——大西部铁路",
+          "en": "The National Gallery: *Rain, Steam, and Speed – The Great Western Railway*"
+        },
+        "url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-rain-steam-and-speed-the-great-western-railway"
+      },
+      {
+        "title": {
+          "zh": "伦敦国家美术馆藏品目录（Egerton 2000）",
+          "en": "The National Gallery catalogue (Egerton 2000)"
+        },
+        "url": "https://www.nationalgallery.org.uk/paintings/catalogues/egerton-2000/rain-steam-and-speed-the-great-western-railway"
+      },
+      {
+        "title": {
+          "zh": "伦敦国家美术馆：透纳",
+          "en": "The National Gallery: J.M.W. Turner"
+        },
+        "url": "https://www.nationalgallery.org.uk/artists/joseph-mallord-william-turner"
+      }
+    ]
+  },
+  "audioGuide": {
+    "_说明": "语音导览：录音放进 audio/（guide-zh.mp3、guide-en.mp3）。没有录音时按钮不显示。transcript 先用三幕原文。",
+    "zh": "",
+    "en": "",
+    "transcript": [
+      {
+        "title": {
+          "zh": "第一幕 · 新的速度",
+          "en": "A new speed"
+        },
+        "text": {
+          "zh": "1844 年，大西部铁路的火车平均每小时跑大约 33 英里；在像这座高架桥这样又长又平的路段，可能跑到每小时 60 英里左右。透纳把这种前所未有的速度，画进了一场雨里。",
+          "en": "In 1844, Great Western Railway trains ran at about 33 miles an hour on average; on long, level stretches like this viaduct, they could reach about 60. Turner put this new kind of speed into a rainstorm."
+        }
+      },
+      {
+        "title": {
+          "zh": "第二幕 · “最疯狂，也最壮丽”",
+          "en": "“The most insane and the most magnificent”"
+        },
+        "text": {
+          "zh": "同一年，这幅画在伦敦皇家美术学院展出，那时透纳快 70 岁了。《晨报》说，在他当年展出的七幅画里，这幅是“最疯狂，也最壮丽的”。",
+          "en": "That same year the painting was shown at the Royal Academy in London, when Turner was nearly 70. The *Morning Chronicle* called it “the most insane and the most magnificent” of the seven works he showed that year."
+        }
+      },
+      {
+        "title": {
+          "zh": "第三幕 · 车窗外的老人",
+          "en": "The man at the window"
+        },
+        "text": {
+          "zh": "多年后，一位女士回忆，她在火车上看到一位老先生把头伸出窗外，在雨里看了好几分钟，她认为那就是透纳。这个故事很有名，但没有被证实。透纳去世后把这幅画留给了国家，1856 年起它就属于伦敦国家美术馆。",
+          "en": "Years later, a woman recalled seeing an old gentleman on a train lean out of the window into the rain for several minutes, and believed he was Turner. The story is famous, but it has never been proven. Turner left the painting to the nation, and it has belonged to the National Gallery since 1856."
+        }
+      }
+    ]
+  },
+  "exclusive": {
+    "_说明": "独家发现“找找那只兔子”：开关打开后，在原画上兔子的位置（铁轨中段、火车前方，按原画估的位置）画一个细细的淡色圆圈，旁边写“兔子 · Hare”（lines 和 labels：原画上的位置，从画家视角投出去）。不重画原画，不加别的东西；再点一次恢复原样。改变了原画的样子，所以写“这是示意”。",
+    "type": "toggles",
+    "label": {
+      "zh": "找找那只兔子",
+      "en": "Find the hare"
+    },
+    "toggles": [
+      {
+        "id": "hare",
+        "label": {
+          "zh": "兔子在哪？",
+          "en": "Where is the hare?"
+        },
+        "lines": [
+          [
+            0.722,
+            0.715,
+            0.7209,
+            0.7241
+          ],
+          [
+            0.7209,
+            0.7241,
+            0.7178,
+            0.7323
+          ],
+          [
+            0.7178,
+            0.7323,
+            0.7129,
+            0.7388
+          ],
+          [
+            0.7129,
+            0.7388,
+            0.7068,
+            0.743
+          ],
+          [
+            0.7068,
+            0.743,
+            0.7,
+            0.7445
+          ],
+          [
+            0.7,
+            0.7445,
+            0.6932,
+            0.743
+          ],
+          [
+            0.6932,
+            0.743,
+            0.6871,
+            0.7388
+          ],
+          [
+            0.6871,
+            0.7388,
+            0.6822,
+            0.7323
+          ],
+          [
+            0.6822,
+            0.7323,
+            0.6791,
+            0.7241
+          ],
+          [
+            0.6791,
+            0.7241,
+            0.678,
+            0.715
+          ],
+          [
+            0.678,
+            0.715,
+            0.6791,
+            0.7059
+          ],
+          [
+            0.6791,
+            0.7059,
+            0.6822,
+            0.6977
+          ],
+          [
+            0.6822,
+            0.6977,
+            0.6871,
+            0.6912
+          ],
+          [
+            0.6871,
+            0.6912,
+            0.6932,
+            0.687
+          ],
+          [
+            0.6932,
+            0.687,
+            0.7,
+            0.6855
+          ],
+          [
+            0.7,
+            0.6855,
+            0.7068,
+            0.687
+          ],
+          [
+            0.7068,
+            0.687,
+            0.7129,
+            0.6912
+          ],
+          [
+            0.7129,
+            0.6912,
+            0.7178,
+            0.6977
+          ],
+          [
+            0.7178,
+            0.6977,
+            0.7209,
+            0.7059
+          ],
+          [
+            0.7209,
+            0.7059,
+            0.722,
+            0.715
+          ]
+        ],
+        "lineWidth": 0.003,
+        "lineColor": "#fff6e0",
+        "labels": [
+          {
+            "at": [
+              0.76,
+              0.67
+            ],
+            "text": {
+              "zh": "兔子",
+              "en": "Hare"
+            }
+          }
+        ],
+        "note": {
+          "zh": "兔子就在火车前面的铁轨上，是透纳很晚才轻轻画上去的，现在几乎和铁轨融成一片。有人说，透纳想用兔子而不是火车来表现“速度”。这是示意。",
+          "en": "The hare is on the track just ahead of the train. Turner brushed it in lightly at a late stage, and now it almost melts into the rails. According to one account, Turner meant the hare, not the train, to stand for speed. This is an illustration."
+        }
+      }
+    ]
+  },
+  "softEdge": true,
+  "sources": [
+    {
+      "title": {
+        "zh": "伦敦国家美术馆：雨、蒸汽和速度——大西部铁路",
+        "en": "The National Gallery: *Rain, Steam, and Speed – The Great Western Railway*"
+      },
+      "url": "https://www.nationalgallery.org.uk/paintings/joseph-mallord-william-turner-rain-steam-and-speed-the-great-western-railway"
+    },
+    {
+      "title": {
+        "zh": "伦敦国家美术馆藏品目录（Egerton 2000）",
+        "en": "The National Gallery catalogue (Egerton 2000)"
+      },
+      "url": "https://www.nationalgallery.org.uk/paintings/catalogues/egerton-2000/rain-steam-and-speed-the-great-western-railway"
+    },
+    {
+      "title": {
+        "zh": "伦敦国家美术馆：透纳",
+        "en": "The National Gallery: J.M.W. Turner"
+      },
+      "url": "https://www.nationalgallery.org.uk/artists/joseph-mallord-william-turner"
+    }
+  ],
+  "imageSource": {
+    "_说明": "图片来源：Wikimedia Commons 的 PD-Art 版本。不从伦敦国家美术馆官网、Google 艺术与文化、Art UK 或泰特下载。",
+    "text": {
+      "zh": "Wikimedia Commons，公有领域（PD-Art）",
+      "en": "Wikimedia Commons, public domain (PD-Art)"
+    },
+    "url": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg",
+    "license": "公有领域（PD-Art）",
+    "files": [
+      {
+        "file": "rain-steam-speed.jpg",
+        "from": "Wikimedia Commons（File:Turner - Rain, Steam and Speed - National Gallery file.jpg，原图 5661 × 4226；2026-12-24 下载 1280px 版本，1280 × 956）",
+        "url": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg",
+        "license": "公有领域（PD-Art）",
+        "status": "符合",
+        "verified": "2026-12-24",
+        "note": "研究包 2026-12-24 核对：文件页写明 faithful photographic reproduction of a two-dimensional, public domain work of art（PD-Art）。2026-12-24 Commons API 返回 429，没有再查；整幅画的平面翻拍，看不到画框和墙"
+      }
+    ]
+  },
+  "lastVerified": "2026-12-24"
+}

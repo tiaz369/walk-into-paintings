@@ -277,6 +277,25 @@ const AMBIENCE = {
     const wheels = t => { for (let i = 0; i < 10; i++) burst(out, t + i * 0.42 + (i % 2) * 0.12, { kind: 'brown', type: 'bandpass', freq: rnd(140, 220), q: 3, vol: 0.06, dur: 0.07, p: 0.2 }); };   // 铁轮压过铁轨的接缝
     every(st, 18, 35, wheels);
   },
+  // 雨里的铁路桥：一直下着的雨，桥下轻轻的河水声，远处的蒸汽火车慢慢开近（喷气声和铁轮压过铁轨的声音），没有人声（Rain on a railway viaduct）
+  'rain-viaduct'(out, st) {
+    loopNoise('white', out, { type: 'highpass', freq: 3000, gain: 0.04 });   // 雨
+    loopNoise('brown', out, { freq: 280, gain: 0.08 });
+    const drop = t => burst(out, t, { type: 'bandpass', freq: rnd(1600, 3000), q: 2.5, vol: 0.035, dur: 0.02, p: rnd(-0.9, 0.9) });
+    every(st, 0.06, 0.22, drop);
+    const river = ctx.createGain(); river.gain.value = 0.3; river.connect(pan(out, -0.4));   // 河在左下方
+    lap(river, ctx.currentTime + 1); every(st, 4, 8, t => lap(river, t));
+    const train = ctx.createGain(); train.gain.value = 0; train.connect(pan(out, 0.3));   // 火车在右前方，慢慢开近
+    const pass = t => {
+      const n = 24;
+      train.gain.setValueAtTime(0, t); train.gain.linearRampToValueAtTime(0.5, t + n * 0.45); train.gain.linearRampToValueAtTime(0, t + n * 0.45 + 3);
+      for (let i = 0; i < n; i++) {
+        burst(train, t + i * 0.45, { kind: 'white', type: 'bandpass', freq: rnd(700, 1100), q: 1.2, vol: 0.07, dur: 0.18 });   // 喷气
+        burst(train, t + i * 0.45 + 0.2, { kind: 'brown', type: 'bandpass', freq: rnd(140, 220), q: 3, vol: 0.06, dur: 0.07 });   // 铁轮压过铁轨的接缝
+      }
+    };
+    pass(ctx.currentTime + 4); every(st, 30, 50, pass);
+  },
   // 代尔夫特的河边：河水轻拍岸边，远处教堂的钟声，风和鸟叫（A riverside in Delft）
   'delft-river'(out, st) {
     const w = loopNoise('brown', out, { freq: 380, gain: 0.08 });
