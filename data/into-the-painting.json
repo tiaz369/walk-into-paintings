@@ -142,8 +142,8 @@
         "en": "Person"
       },
       "personSoon": {
-        "zh": "2027 年开放",
-        "en": "Opening 2027"
+        "zh": "即将开放",
+        "en": "Coming soon"
       }
     },
     "museumLabel": {
@@ -191,14 +191,14 @@
       }
     ],
     "includes": {
-      "zh": "都包含：高清入画图（可打印）、手机壁纸、中英小故事卡、10 秒“走进去”视频。圣诞和新年只做数字版，不卖带框。",
-      "en": "Both include: a high-resolution picture (printable), a phone wallpaper, a bilingual story card and a 10-second “walk-in” video. Digital only for Christmas and New Year; no framed prints."
+      "zh": "都包含：高清入画图（可打印）、手机壁纸、中英小故事卡、10 秒“走进去”视频。目前只做数字版，不卖带框。",
+      "en": "Both include: a high-resolution picture (printable), a phone wallpaper, a bilingual story card and a 10-second “walk-in” video. Digital only for now; no framed prints."
     },
     "_quota说明": "名额是写死的数字，不是自动倒数。改数字就改 quota。",
     "quota": 66,
     "quotaLine": {
-      "zh": "每一幅都单独定制、逐张检查，圣诞和新年一共只接 {n} 单。",
-      "en": "Each one is made to order and checked one by one. Only {n} orders across Christmas and New Year."
+      "zh": "每一幅都单独定制、逐张检查。",
+      "en": "Each one is made to order and checked one by one."
     }
   },
   "upload": {
@@ -262,12 +262,12 @@
     "_说明": "原文，不要改意思。",
     "items": [
       {
-        "zh": "收到照片后 48 小时内发预览。圣诞单最晚 12 月 24 日交付，新年单最晚 12 月 31 日交付。可以免费修改 1 次，之后每次 £5。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
-        "en": "You'll receive a preview within 48 hours of us receiving your photos. Christmas orders are delivered by 24 December and New Year orders by 31 December at the latest. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
+        "zh": "收到照片后 48 小时内发预览，你确认后 2 天内交付全部文件。可以免费修改 1 次，之后每次 £5。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
+        "en": "You'll receive a preview within 48 hours of us receiving your photos, and all the files within 2 days of your approval. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
       },
       {
-        "zh": "圣诞单 12 月 21 日（周一）23:59 前下单；新年单 12 月 28 日（周一）23:59 前下单。只做数字版。",
-        "en": "Christmas orders by Monday 21 December, 23:59; New Year orders by Monday 28 December, 23:59. Digital only."
+        "zh": "随时可以下单。只做数字版。",
+        "en": "Order any time. Digital only."
       }
     ]
   },
@@ -303,8 +303,8 @@
           "en": "What if it doesn't look like them?"
         },
         "a": {
-          "zh": "收到照片后 48 小时内发预览。圣诞单最晚 12 月 24 日交付，新年单最晚 12 月 31 日交付。可以免费修改 1 次，之后每次 £5。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
-          "en": "You'll receive a preview within 48 hours of us receiving your photos. Christmas orders are delivered by 24 December and New Year orders by 31 December at the latest. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
+          "zh": "收到照片后 48 小时内发预览，你确认后 2 天内交付全部文件。可以免费修改 1 次，之后每次 £5。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
+          "en": "You'll receive a preview within 48 hours of us receiving your photos, and all the files within 2 days of your approval. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
         }
       },
       {
@@ -313,8 +313,8 @@
           "en": "Can you put a person in the painting?"
         },
         "a": {
-          "zh": "2027 年开放。现在只做宠物。",
-          "en": "From 2027. For now, pets only."
+          "zh": "即将开放。现在只做宠物。",
+          "en": "Coming soon. For now, pets only."
         }
       },
       {
@@ -339,12 +339,12 @@
       },
       {
         "q": {
-          "zh": "圣诞或新年前能收到吗？",
-          "en": "Will it arrive before Christmas or New Year?"
+          "zh": "多久能收到？可以在特别的日子送出吗？",
+          "en": "How soon will it arrive? Can it arrive on a special day?"
         },
         "a": {
-          "zh": "圣诞单 12 月 21 日（周一）23:59 前下单，最晚 12 月 24 日交付；新年单 12 月 28 日（周一）23:59 前下单，最晚 12 月 31 日交付。作品会在交付日前做好；也可以选择在圣诞节或元旦早上，定时发到收礼人的邮箱。",
-          "en": "Order by Monday 21 December, 23:59, for delivery by 24 December; or by Monday 28 December, 23:59, for delivery by 31 December. Your artwork will be ready by the delivery date. We can also send it to the recipient's email on Christmas or New Year's morning."
+          "zh": "收到照片后 48 小时内发预览，你确认后 2 天内交付。如果是送礼，告诉我们日期，比如生日或纪念日，我们会在那天早上定时发到收礼人的邮箱。",
+          "en": "You'll get a preview within 48 hours of us receiving your photos, and the files within 2 days of your approval. If it's a gift, tell us the date, such as a birthday or anniversary, and we'll send it to the recipient's email that morning."
         }
       },
       {
