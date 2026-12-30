@@ -305,6 +305,7 @@ def itp_static():
     pics = ''.join(f'<li>{e(both(x.get("title") or SCENES[x["scene"]]["title"]))} · {e(both(x["year"]))} · {e(both(MUSEUMS[x.get("museum") or SCENES[x["scene"]]["museum"]]["name"]))} · {e(both(x["license"]))}' + ('' if x['open'] else f' · {e(both(PT["soon"]))}') + '</li>' for x in PT['items'] if x['scene'] in SCENES)
     return ('      <h1>' + e(both(ITP['title'])) + '</h1>\n      ' + para(ITP['subtitle'])
             + '<h2>' + e(both(ITP['steps']['heading'])) + '</h2><ol>' + ''.join(f'<li>{e(both(x))}</li>' for x in ITP['steps']['items']) + '</ol>'
+            + '<h2>' + e(both(ITP['gets']['heading'])) + '</h2><ul>' + ''.join(f'<li>{e(both(x["label"]))}</li>' for x in ITP['gets']['items']) + '</ul>' + para(ITP['gets']['note'])
             + '<h2>' + e(both(PT['heading'])) + f'</h2><ul>{pics}</ul>' + para({'zh': PT['who']['person']['zh'] + '：' + PT['who']['personSoon']['zh'], 'en': PT['who']['person']['en'] + ': ' + PT['who']['personSoon']['en']})
             + '<h2>' + e(both(V['heading'])) + '</h2>' + ''.join(para({'zh': v['name']['zh'] + ' · ' + v['price'] + '：' + v['text']['zh'], 'en': v['name']['en'] + ' · ' + v['price'] + ': ' + v['text']['en']}) for v in V['items']) + para(V['includes']) + para(q(V['quotaLine']))
             + '<h2>' + e(both(ITP['upload']['heading'])) + '</h2>' + ''.join(para(x) for x in ITP['upload']['items'])
