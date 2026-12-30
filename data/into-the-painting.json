@@ -329,6 +329,7 @@
       }
     },
     "extras": {
+      "_说明": "还可以加：items 每行一条；image 写了就在这一条下面显示一张小图（点开看大图），imageAlt 是图片文字，imageCaption 是图下小字。",
       "heading": {
         "zh": "还可以加",
         "en": "Add-ons"
@@ -340,7 +341,16 @@
         },
         {
           "zh": "作为礼物送出：在付款页选“是送礼”，付款后我们会把电子礼品卡发给你。实体画可以直接寄到收礼人的英国地址，作品也可以在指定日期早上发到收礼人邮箱。",
-          "en": "Sending it as a gift: choose “Yes, it's a gift” on the payment page and we'll email you a digital gift card after payment. A print can be posted straight to the recipient's UK address, and the artwork can arrive in their inbox on the morning of a date you choose."
+          "en": "Sending it as a gift: choose “Yes, it's a gift” on the payment page and we'll email you a digital gift card after payment. A print can be posted straight to the recipient's UK address, and the artwork can arrive in their inbox on the morning of a date you choose.",
+          "image": "into-the-painting/sample-gift-card.jpg",
+          "imageAlt": {
+            "zh": "电子礼品卡样例：送你一幅名画，上面写着收礼人、送礼人和礼品码",
+            "en": "Sample digital gift card: A painting, just for you, with the recipient, the sender and a gift code"
+          },
+          "imageCaption": {
+            "zh": "电子礼品卡样例",
+            "en": "Sample gift card"
+          }
         }
       ]
     }
