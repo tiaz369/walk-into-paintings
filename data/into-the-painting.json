@@ -62,8 +62,8 @@
         "en": "Reply to our email with a photo of your pet"
       },
       {
-        "zh": "48 小时内收到预览，确认后收到高清图、手机壁纸、中英小故事卡和 10 秒视频",
-        "en": "Get a preview within 48 hours, then the high-res picture, phone wallpaper, bilingual story card and 10-second video"
+        "zh": "48 小时内收到预览，确认后收到高清图、手机壁纸、中英小故事卡和 10 秒视频；选了实体画的，约 5–7 个工作日寄到",
+        "en": "Get a preview within 48 hours, then the high-res picture, phone wallpaper, bilingual story card and 10-second video; prints arrive in about 5–7 working days"
       }
     ]
   },
@@ -264,7 +264,13 @@
           "en": "Choose one painting."
         },
         "_payLink说明": "NexArt Ltd 用公司的 Stripe 账户开通 Payment Link 后，把这里换成真实网址（https://buy.stripe.com/…）。以 #STRIPE_ 开头时，按钮显示“即将开放”，不能点。",
-        "payLink": "https://buy.stripe.com/fZubIU0cjbHQddefn75sA00"
+        "payLink": "https://buy.stripe.com/fZubIU0cjbHQddefn75sA00",
+        "pricePrint": "£44",
+        "textPrint": {
+          "zh": "选一幅画，另寄一张 A4 实体画。",
+          "en": "Choose one painting, plus one A4 print by post."
+        },
+        "payLinkPrint": "#STRIPE_ONE_PRINT"
       },
       {
         "id": "two",
@@ -278,18 +284,65 @@
           "en": "Choose any two of the six paintings for the same pet. Our suggestion: Monet's two stacks of wheat, end of summer and snow."
         },
         "_payLink说明": "NexArt Ltd 用公司的 Stripe 账户开通 Payment Link 后，把这里换成真实网址（https://buy.stripe.com/…）。以 #STRIPE_ 开头时，按钮显示“即将开放”，不能点。",
-        "payLink": "https://buy.stripe.com/fZuaEQcZ58vE4GIej35sA01"
+        "payLink": "https://buy.stripe.com/fZuaEQcZ58vE4GIej35sA01",
+        "pricePrint": "£69",
+        "textPrint": {
+          "zh": "从 6 幅画里任选两幅，两幅各寄一张 A4 实体画。",
+          "en": "Choose any two of the six paintings, plus an A4 print of each by post."
+        },
+        "payLinkPrint": "#STRIPE_TWO_PRINT"
       }
     ],
     "includes": {
-      "zh": "都包含：高清入画图（可打印）、手机壁纸、中英小故事卡、10 秒“走进去”视频。目前只做数字版，不卖带框。",
-      "en": "Both include: a high-resolution picture (printable), a phone wallpaper, a bilingual story card and a 10-second “walk-in” video. Digital only for now; no framed prints."
+      "zh": "都包含：高清入画图（可打印）、手机壁纸、中英小故事卡、10 秒“走进去”视频。选实体画，另寄 A4 艺术微喷画，不带框。",
+      "en": "Both include: a high-resolution picture (printable), a phone wallpaper, a bilingual story card and a 10-second “walk-in” video. With a print, you also get an A4 giclée art print by post, unframed."
     },
-    "_quota说明": "名额是写死的数字，不是自动倒数。改数字就改 quota。",
-    "quota": 66,
     "quotaLine": {
       "zh": "每一幅都单独定制、逐张检查。",
       "en": "Each one is made to order and checked one by one."
+    },
+    "_format说明": "选“电子版 / 电子版 + 实体画”：format.options 两个按钮，默认第一个（digital）。选 print 时，每个版本显示 pricePrint、用 payLinkPrint 付款。payLinkPrint 以 #STRIPE_ 开头时，那个按钮显示“即将开放”，不能点。",
+    "format": {
+      "heading": {
+        "zh": "要实体画吗",
+        "en": "Want a print?"
+      },
+      "options": [
+        {
+          "id": "digital",
+          "name": {
+            "zh": "电子版",
+            "en": "Digital"
+          }
+        },
+        {
+          "id": "print",
+          "name": {
+            "zh": "电子版 + A4 实体画",
+            "en": "Digital + A4 print"
+          }
+        }
+      ],
+      "printNote": {
+        "zh": "A4 艺术微喷画，Hahnemühle 310g 艺术纸，不带框，四周留白。在英国印制，只寄英国地址，含运费。确认预览后约 5–7 个工作日寄到。",
+        "en": "A4 giclée art print on Hahnemühle 310gsm paper, unframed, with a white border. Printed in the UK and posted to UK addresses only, delivery included. Arrives about 5–7 working days after you approve the preview."
+      }
+    },
+    "extras": {
+      "heading": {
+        "zh": "还可以加",
+        "en": "Add-ons"
+      },
+      "items": [
+        {
+          "zh": "第二只宠物 +£10：两只一起走进你选的每一幅画。在付款页勾选。",
+          "en": "Second pet +£10: both go into each painting you choose. Tick it on the payment page."
+        },
+        {
+          "zh": "作为礼物送出：在付款页选“是送礼”，付款后我们会把电子礼品卡发给你。实体画可以直接寄到收礼人的英国地址，作品也可以在指定日期早上发到收礼人邮箱。",
+          "en": "Sending it as a gift: choose “Yes, it's a gift” on the payment page and we'll email you a digital gift card after payment. A print can be posted straight to the recipient's UK address, and the artwork can arrive in their inbox on the morning of a date you choose."
+        }
+      ]
     }
   },
   "upload": {
@@ -357,8 +410,8 @@
         "en": "You'll receive a preview within 48 hours of us receiving your photos, and all the files within 2 days of your approval. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
       },
       {
-        "zh": "随时可以下单。只做数字版。",
-        "en": "Order any time. Digital only."
+        "zh": "随时可以下单。文件通过下载链接发送，链接 30 天内有效。",
+        "en": "Order any time. Files are sent as a download link that works for 30 days."
       }
     ]
   },
@@ -370,6 +423,10 @@
     {
       "zh": "为了制作作品，你的宠物照片会用第三方图像工具处理，不会用于其他用途，交付后 30 天内删除。",
       "en": "To make your artwork, your pet photo is processed with third-party image tools. It is not used for anything else and is deleted within 30 days of delivery."
+    },
+    {
+      "zh": "选实体画时，印刷合作方只收到印刷文件、收件人名字和地址。完整说明见隐私政策。",
+      "en": "For prints, our print partner receives only the print file and the recipient's name and address. Full details in our Privacy Policy."
     }
   ],
   "faq": {
@@ -396,6 +453,56 @@
         "a": {
           "zh": "收到照片后 48 小时内发预览，你确认后 2 天内交付全部文件。可以免费修改 1 次，之后每次 £5。主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
           "en": "You'll receive a preview within 48 hours of us receiving your photos, and all the files within 2 days of your approval. One free edit, then £5 each. No refund if you simply dislike it. If it doesn't match the description or is faulty, we'll amend it first; if that still isn't right, a price reduction or refund may apply. Your statutory rights are unaffected."
+        }
+      },
+      {
+        "q": {
+          "zh": "实体画是什么样的？",
+          "en": "What is the print like?"
+        },
+        "a": {
+          "zh": "A4（21 × 29.7 厘米）艺术微喷画，印在 Hahnemühle German Etching 310g 艺术纸上，哑光，有细微纸纹。画面按原画比例放在纸上，四周留白，可以直接放进 A4 相框。不带框。在英国印制，只寄英国地址，运费已含。",
+          "en": "An A4 (21 × 29.7 cm) giclée art print on Hahnemühle German Etching 310gsm paper: matte, with a soft paper texture. The picture keeps the painting's proportions with a white border, so it fits a standard A4 frame. Unframed. Printed in the UK and posted to UK addresses only, delivery included."
+        }
+      },
+      {
+        "q": {
+          "zh": "实体画寄坏了或没收到怎么办？",
+          "en": "What if the print arrives damaged or doesn't arrive?"
+        },
+        "a": {
+          "zh": "收到后 14 天内发照片给我们，免费重印。预计送达日后 10 个工作日还没收到，告诉我们，免费重寄。",
+          "en": "Email us a photo within 14 days of receiving it and we'll reprint it free. If it hasn't arrived 10 working days after the expected date, tell us and we'll send another free."
+        }
+      },
+      {
+        "q": {
+          "zh": "家里有两只宠物，能放进同一幅画吗？",
+          "en": "I have two pets. Can they go into the same painting?"
+        },
+        "a": {
+          "zh": "可以，在付款页勾选“第二只宠物”（+£10），两只会一起放进你选的每一幅画。三只或更多，请先发邮件问我们。",
+          "en": "Yes. Tick “Second pet” (+£10) on the payment page and both go into each painting you choose. For three or more, please email us first."
+        }
+      },
+      {
+        "q": {
+          "zh": "怎么作为礼物送？",
+          "en": "How do I send it as a gift?"
+        },
+        "a": {
+          "zh": "在付款页选“是送礼”。付款后我们会把电子礼品卡发给你，可以转发或打印给收礼人。照片可以由你发，也可以由收礼人发。礼品订单请在付款后 6 个月内发来照片。",
+          "en": "Choose “Yes, it's a gift” on the payment page. After payment we'll email you a digital gift card to forward or print. Either you or the recipient can send the photos. Please send them within 6 months of payment."
+        }
+      },
+      {
+        "q": {
+          "zh": "文件怎么收？",
+          "en": "How do I get the files?"
+        },
+        "a": {
+          "zh": "我们会发一个下载链接到你的邮箱，30 天内有效，请及时保存。之后文件和照片会一起删除。",
+          "en": "We email you a download link that works for 30 days, so please save the files in time. After that, the files and photos are deleted."
         }
       },
       {
@@ -434,8 +541,8 @@
           "en": "How soon will it arrive? Can it arrive on a special day?"
         },
         "a": {
-          "zh": "收到照片后 48 小时内发预览，你确认后 2 天内交付。如果是送礼，告诉我们日期，比如生日或纪念日，我们会在那天早上定时发到收礼人的邮箱。",
-          "en": "You'll get a preview within 48 hours of us receiving your photos, and the files within 2 days of your approval. If it's a gift, tell us the date, such as a birthday or anniversary, and we'll send it to the recipient's email that morning."
+          "zh": "收到照片后 48 小时内发预览，你确认后 2 天内交付文件；实体画约 5–7 个工作日寄到。如果是送礼，告诉我们日期，比如生日或纪念日，我们会在那天早上定时发到收礼人的邮箱。",
+          "en": "You'll get a preview within 48 hours of us receiving your photos, and the files within 2 days of your approval; prints arrive in about 5–7 working days. If it's a gift, tell us the date, such as a birthday or anniversary, and we'll send it to the recipient's email that morning."
         }
       },
       {
@@ -480,6 +587,20 @@
     "label": {
       "zh": "联系我们",
       "en": "Contact"
+    }
+  },
+  "legalLinks": {
+    "terms": {
+      "zh": "销售条款",
+      "en": "Terms of Sale"
+    },
+    "privacy": {
+      "zh": "隐私政策",
+      "en": "Privacy Policy"
+    },
+    "line": {
+      "zh": "下单前请看 {terms} 和 {privacy}。",
+      "en": "Please read our {terms} and {privacy} before you order."
     }
   }
 }

@@ -316,11 +316,14 @@ const NAV = [
   ['map/', '地图', 'Map'], ['museums/', '博物馆', 'Museums'], ['timeline/', '时间线', 'Timeline'],
   ['london/', '伦敦', 'London'], ['paris/', '巴黎', 'Paris'], ['amsterdam/', '阿姆斯特丹', 'Amsterdam'], ['about/', '关于', 'About']
 ];
-// 导航栏：四项，前三项是下拉菜单（手机上点“菜单”展开）
+// 小爪印：主导航“宠物入画”和手机页眉“入画”用
+const PAW = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="4.8" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9.2" cy="5.8" rx="1.9" ry="2.6"/><ellipse cx="14.8" cy="5.8" rx="1.9" ry="2.6"/><ellipse cx="19.2" cy="11" rx="1.9" ry="2.5"/><path d="M12 11.5c-2.9 0-5.6 3.3-5.6 5.9 0 1.9 1.4 2.9 3 2.9 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.6 0 3-1 3-2.9 0-2.6-2.7-5.9-5.6-5.9z"/></svg>`;
+// 导航栏：五项，前三项是下拉菜单（手机上点“菜单”展开）
 const NAV_GROUPS = [
   { name: ['探索', 'Explore'], items: [['artists/', '画家', 'Artists'], ['themes/', '主题', 'Themes'], ['moods/', '心情', 'Moods'], ['periods/', '时期', 'Periods'], ['timeline/', '时间线', 'Timeline']] },
   { name: ['故事', 'Stories'], items: [['stories/', '艺术故事', 'Stories'], ['detective/', '画中侦探', 'Art Detective'], ['compare/', '对比两幅画', 'Compare']] },
   { name: ['看真迹', 'Visit'], items: [['london/', '伦敦', 'London'], ['paris/', '巴黎', 'Paris'], ['amsterdam/', '阿姆斯特丹', 'Amsterdam'], ['museums/', '博物馆', 'Museums'], ['map/', '地图', 'Map']] },
+  { name: ['宠物入画', 'Pet portraits'], href: 'into-the-painting/', icon: PAW, cls: 'nav-pets' },
   { name: ['关于', 'About'], href: 'about/' }
 ];
 // 页眉右边的两个小图标：看画护照、我的画廊（不占主导航的位置）
@@ -333,12 +336,13 @@ export function chrome(active) {
   header.className = 'wrap site-header';
   header.innerHTML = `<a class="brand" href="${ROOT}">${ui('走进名画', 'Walk into Paintings')}<small class="zh">Walk into Paintings</small></a>
     <nav class="site-nav" id="siteNav">${NAV_GROUPS.map(g => g.href
-      ? `<a class="nav-top${active === g.href && !g.random ? ' on' : ''}" href="${ROOT + g.href}"${g.random ? ' data-random=""' : ''}>${g.random ? '🎲 ' : ''}${ui(g.name[0], g.name[1])}</a>`
+      ? `<a class="nav-top${g.cls ? ' ' + g.cls : ''}${active === g.href && !g.random ? ' on' : ''}" href="${ROOT + g.href}"${g.random ? ' data-random=""' : ''}>${g.random ? '🎲 ' : ''}${g.icon || ''}${ui(g.name[0], g.name[1])}</a>`
       : `<div class="nav-group${g.items.some(([p]) => p === active) ? ' on' : ''}"><button class="nav-top" aria-expanded="false">${ui(g.name[0], g.name[1])} <span class="caret" aria-hidden="true">▾</span></button>
         <div class="nav-menu">${g.items.map(([p, zh, en]) => `<a href="${ROOT + p}" class="${active === p ? 'on' : ''}">${ui(zh, en)}</a>`).join('')}</div></div>`).join('')}
       <div class="nav-lang-m">${langSwitchHTML()}</div></nav>
     <span class="nav-icons"><a class="nav-random" href="${ROOT}artists/" data-random="" title="随机走进一幅 · Surprise me"><span class="dot" aria-hidden="true"></span>${ui('随机', 'Surprise me')}<span class="btn-en"> Surprise me</span></a>${ME.map(([p, zh, en, icon]) => `<a href="${ROOT + p}" class="${active === p ? 'on' : ''}" title="${zh} · ${en}" aria-label="${zh} · ${en}">${icon}</a>`).join('')}
       <span class="nav-lang">${langSwitchHTML()}</span>
+      <a class="nav-pets-m${active === 'into-the-painting/' ? ' on' : ''}" href="${ROOT}into-the-painting/" title="宠物入画 · Pet portraits">${PAW}${ui('入画', 'Pets')}</a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="siteNav" aria-label="Menu">☰</button></span>`;
   document.body.prepend(header);
   // 下拉菜单：电脑上鼠标移上去或点一下打开；手机上点“☰”展开整个菜单，再点分组展开
@@ -355,7 +359,8 @@ export function chrome(active) {
   footer.className = 'wrap site-footer';
   const social = SOCIAL.filter(s => s.url).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${bi(s.name)}</a>`).join(' · ');
   footer.innerHTML = `<div class="prefs">${themeSwitchHTML()}</div>
-    ${social ? social + '<br>' : ''}${active === 'about/' ? '' : creditHTML()}${rightsHTML()}`;   // 关于页正文里已经有署名，页脚不再重复；版权声明每页都有
+    ${social ? social + '<br>' : ''}${active === 'about/' ? '' : creditHTML()}${rightsHTML()}
+    <span class="legal-links"><a href="${ROOT}terms/">${bi({ zh: '销售条款', en: 'Terms' }, ' ')}</a> · <a href="${ROOT}privacy/">${bi({ zh: '隐私政策', en: 'Privacy' }, ' ')}</a></span>`;   // 关于页正文里已经有署名，页脚不再重复；版权声明每页都有。两个链接的文字和 data/legal.json 的 footerLinks 一样（build.py 会核对）
   document.body.append(footer);
   wirePrefs();
 }
@@ -534,6 +539,18 @@ function compareSlider(root, CV, base) {
 
 // 首页“第一次来？从这 5 幅开始”（Tia 2026-11-25 定的顺序）
 const FIRST_FIVE = ['bedroom', 'cafe-terrace', 'pearl-earring', 'arnolfini', 'starry-night'];
+// 条款页和隐私页（同一个版式，样式沿用关于页）
+function legalPage(main, D, key) {
+  const L = D[key], line = (o, cls = '') => `<p class="zh ${cls}">${esc(o.zh)}</p><p class="en ${cls}">${esc(o.en)}</p>`,
+    head = o => `<span class="zh">${esc(o.zh)}</span><span class="en">${esc(o.en)}</span>`;
+  const [y, m, d] = D.updated.split('-').map(Number), month = 'January February March April May June July August September October November December'.split(' ')[m - 1];
+  const updated = { zh: D.updatedLabel.zh.replace('{date}', `${y} 年 ${m} 月 ${d} 日`), en: D.updatedLabel.en.replace('{date}', `${d} ${month} ${y}`) };
+  main.innerHTML = `<div class="wrap about-hero legal-hero"><h1>${head(L.title)}</h1><p class="legal-updated">${head(updated)}</p></div>
+    <section class="wrap about legal">${line(L.intro)}
+      ${L.sections.map(s => `<h2>${head(s.h)}</h2>${s.p.map(x => line(x)).join('')}`).join('')}
+      ${L.icoLine && D.icoNo ? line({ zh: L.icoLine.zh.replace('{no}', D.icoNo), en: L.icoLine.en.replace('{no}', D.icoNo) }) : ''}
+    </section>`;
+}
 const PAGES = {
   // ---------- 首页 ----------
   home(R, main) {
@@ -762,7 +779,7 @@ const PAGES = {
   },
 
   // ---------- “走进画里的你”预约 / 下单页（/into-the-painting/）：文字全在 data/into-the-painting.json ----------
-  // 不在导航和首页里。不上传、不保存任何照片。付款链接是 Stripe Payment Link：以 #STRIPE_ 开头（占位）时按钮显示“即将开放”、不能点；
+  // 入口：主导航“宠物入画”、手机页眉“入画”、首页横幅。不上传、不保存任何照片。付款链接是 Stripe Payment Link：以 #STRIPE_ 开头（占位）时按钮显示“即将开放”、不能点；
   // 卖家是 NexArt Ltd：用公司的 Stripe 账户开通 Payment Link 后，把 data/into-the-painting.json 里的 payLink 换成真实网址，再合并收费功能。
   async 'into-the-painting'(R, main) {
     const D = await getJSON('into-the-painting.json');
@@ -785,12 +802,20 @@ const PAGES = {
         : `<video src="${ROOT + x.src}" poster="${ROOT + x.poster}" muted autoplay loop playsinline preload="metadata" role="img" aria-label="${esc(textOf(x.alt, lang))}" data-zh="${esc(x.alt.zh)}" data-en="${esc(x.alt.en)}"></video>`)
       : `<img src="${ROOT + x.src}" ${altAttr(x.alt)} loading="lazy" />`}</span><figcaption>${h(x.label)}</figcaption></figure>`).join('')}</div>${p(G.note, 'itp-gets-note')}</section>` : '';
     onLang(l => main.querySelectorAll('.itp-get video').forEach(v => { v.setAttribute('aria-label', l === 'en' ? v.dataset.en : v.dataset.zh); }));
+    // 电子版 / 电子版 + 实体画：两种都先画好，切换时只换显示哪一种（data-fmt）
+    const F = V.format, fmts = F ? F.options.map(o => o.id) : ['digital'], isPrint = f => f === 'print';
+    const priceOf = (v, f) => isPrint(f) ? v.pricePrint : v.price, linkOf = (v, f) => isPrint(f) ? v.payLinkPrint : v.payLink, fmtAttr = f => `data-fmt="${f}"${f === fmts[0] ? '' : ' hidden'}`;
     const vers = V.items.map(v => `<div class="itp-ver">
-        <p class="itp-ver-name">${H(v.name)} <span class="itp-price">${esc(v.price)}</span></p>${p(v.text)}</div>`).join('');
-    const payBtns = V.items.map(v => placeholder(v.payLink)
-      ? `<button class="btn" disabled aria-disabled="true">${H(v.name)} · ${esc(v.price)} · ${H(C.soon)}</button>`
-      : `<a class="btn primary itp-pay is-locked" role="button" aria-disabled="true" data-href="${esc(v.payLink)}" data-ver="${v.id}">${H(C.pay)} · ${H(v.name)} · ${esc(v.price)} →</a>`).join('');
-    const quota = o => ({ zh: o.zh.replace('{n}', V.quota), en: o.en.replace('{n}', V.quota) });
+        <p class="itp-ver-name">${H(v.name)} ${fmts.map(f => `<span class="itp-price" ${fmtAttr(f)}>${esc(priceOf(v, f))}</span>`).join('')}</p>${fmts.map(f => `<div ${fmtAttr(f)}>${p(isPrint(f) ? v.textPrint : v.text)}</div>`).join('')}</div>`).join('');
+    const payBtns = fmts.map(f => V.items.map(v => placeholder(linkOf(v, f))
+      ? `<button class="btn" disabled aria-disabled="true" ${fmtAttr(f)}>${H(v.name)} · ${esc(priceOf(v, f))} · ${H(C.soon)}</button>`
+      : `<a class="btn primary itp-pay is-locked" role="button" aria-disabled="true" data-href="${esc(linkOf(v, f))}" data-ver="${v.id}${isPrint(f) ? '-print' : ''}" ${fmtAttr(f)}>${H(C.pay)} · ${H(v.name)} · ${esc(priceOf(v, f))} →</a>`).join('')).join('');
+    const formatHTML = F ? `<h3>${H(F.heading)}</h3><div class="seg itp-format" role="group" aria-label="${esc(F.heading.zh)} · ${esc(F.heading.en)}">${F.options.map((o, i) => `<button type="button" data-format="${o.id}" class="${i ? '' : 'on'}" aria-pressed="${!i}">${H(o.name)}</button>`).join('')}</div>
+        <div class="itp-print-note" data-fmt="print" hidden>${p(F.printNote)}</div>` : '';
+    const extras = V.extras ? `<h3>${H(V.extras.heading)}</h3><ul class="itp-list">${V.extras.items.map(x => `<li>${h(x)}</li>`).join('')}</ul>` : '';
+    // “下单前请看 销售条款 和 隐私政策”
+    const LG = D.legalLinks, legalLine = l => esc(LG.line[l]).replace('{terms}', `<a href="${ROOT}terms/">${esc(LG.terms[l])}</a>`).replace('{privacy}', `<a href="${ROOT}privacy/">${esc(LG.privacy[l])}</a>`);
+    const legal = LG ? `<p class="zh itp-legal">${legalLine('zh')}</p><p class="en itp-legal">${legalLine('en')}</p>` : '';
     // 卖家一行：公司编号、注册地址填好才显示那一部分（不会出现空的方括号）
     const SL = D.seller, fill = (o, l, map) => Object.entries(map).reduce((t, [k, v]) => t.replaceAll('{' + k + '}', v), o[l]);
     const sellerLine = SL ? ['zh', 'en'].reduce((acc, l) => ({ ...acc, [l]: fill(SL.line, l, { name: SL.name })
@@ -809,9 +834,10 @@ const PAGES = {
       <section><h2>${H(PT.heading)}</h2><div class="itp-pics">${pics}</div>
         <h3>${H(PT.who.heading)}</h3>
         <div class="seg itp-who" role="group"><button class="on" aria-pressed="true">${H(PT.who.pet)}</button><button disabled aria-disabled="true" title="${esc(PT.who.personSoon.en)}">${H(PT.who.person)} · ${H(PT.who.personSoon)}</button></div></section>
-      <section id="itp-versions"><h2>${H(V.heading)}</h2><div class="itp-vers">${vers}</div>${p(V.includes)}${p(quota(V.quotaLine), 'itp-quota')}</section>
+      <section id="itp-versions"><h2>${H(V.heading)}</h2>${formatHTML}<div class="itp-vers">${vers}</div>${p(V.includes)}${extras}${p(V.quotaLine, 'itp-quota')}</section>
       <section><h2>${H(D.upload.heading)}</h2><ul class="itp-list">${D.upload.items.map(x => `<li>${h(x)}</li>`).join('')}</ul></section>
       <section id="itp-checkout"><h2>${H(C.heading)}</h2>
+        ${legal}
         ${C.boxes.map((b, i) => `<label class="itp-check"><input type="checkbox" id="itpBox${i}" /> <span>${h(b)}</span></label>`).join('')}
         <p class="itp-tick" id="itpTick">${h(C.tickFirst)}</p>
         <div class="itp-pays">${payBtns}</div></section>
@@ -828,6 +854,11 @@ const PAGES = {
       main.querySelector('#itpTick').classList.toggle('ok', ok);
     };
     boxes.forEach(b => b.addEventListener('change', sync)); sync();
+    // 电子版 / 实体画切换：价格、说明、付款按钮一起换，不刷新页面
+    main.querySelectorAll('[data-format]').forEach(b => b.addEventListener('click', () => {
+      main.querySelectorAll('[data-format]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+      main.querySelectorAll('[data-fmt]').forEach(x => { x.hidden = x.dataset.fmt !== b.dataset.format; });
+    }));
     // 首屏“选版本 · 下单 ↓”：平滑滚到“选版本”（系统设置了减少动画时直接跳过去）
     main.querySelector('.itp-jump a').addEventListener('click', e => {
       e.preventDefault();
@@ -840,6 +871,9 @@ const PAGES = {
     }));
   },
 
+  // ---------- 销售条款 /terms/、隐私政策 /privacy/：文字全在 data/legal.json ----------
+  async terms(R, main) { legalPage(main, await getJSON('legal.json'), 'terms'); },
+  async privacy(R, main) { legalPage(main, await getJSON('legal.json'), 'privacy'); },
   about(R, main) {
     const A = ABOUT, line = (o, cls = '') => `<p class="zh ${cls}">${esc(o.zh)}</p><p class="en ${cls}">${esc(o.en)}</p>`,
       head = o => `<span class="zh">${esc(o.zh)}</span><span class="en">${esc(o.en)}</span>`;
