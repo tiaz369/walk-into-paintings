@@ -778,6 +778,13 @@ const PAGES = {
         <p class="itp-pic-name">${bi(t)}${live ? '' : ` <small class="itp-soon">${h(PT.soon)}</small>`}</p>
         <p class="itp-pic-meta">${h(it.year)} · ${h(PT.museumLabel)}：${m ? bi(m.name) : ''} · ${h(PT.licenseLabel)}：${h(it.license)}</p></div>`;
     }).join('');
+    // “你会收到”：图片和一段静音循环的小视频；系统开了“减少动态效果”时视频不播放，只显示封面图
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, G = D.gets;
+    const gets = G ? `<section><h2>${H(G.heading)}</h2><div class="itp-gets">${G.items.map(x => `<figure class="itp-get"><span class="itp-get-pic">${x.type === 'video'
+      ? (still ? `<img src="${ROOT + x.poster}" ${altAttr(x.alt)} loading="lazy" />`
+        : `<video src="${ROOT + x.src}" poster="${ROOT + x.poster}" muted autoplay loop playsinline preload="metadata" role="img" aria-label="${esc(textOf(x.alt, lang))}" data-zh="${esc(x.alt.zh)}" data-en="${esc(x.alt.en)}"></video>`)
+      : `<img src="${ROOT + x.src}" ${altAttr(x.alt)} loading="lazy" />`}</span><figcaption>${h(x.label)}</figcaption></figure>`).join('')}</div>${p(G.note, 'itp-gets-note')}</section>` : '';
+    onLang(l => main.querySelectorAll('.itp-get video').forEach(v => { v.setAttribute('aria-label', l === 'en' ? v.dataset.en : v.dataset.zh); }));
     const vers = V.items.map(v => `<div class="itp-ver">
         <p class="itp-ver-name">${H(v.name)} <span class="itp-price">${esc(v.price)}</span></p>${p(v.text)}</div>`).join('');
     const payBtns = V.items.map(v => placeholder(v.payLink)
@@ -793,11 +800,12 @@ const PAGES = {
     main.innerHTML = `<div class="wrap itp">
       <section class="itp-hero">
         <h1>${H(D.title)}</h1>${p(D.subtitle, 'itp-sub')}
-        ${(D.samples || []).length ? `<div class="itp-samples">${D.samples.map(x => `<figure class="itp-sample"><img src="${ROOT + x.image}" ${altAttr(x.alt)} />${x.detail ? `<span class="itp-detail"><img src="${ROOT + x.detail}" ${altAttr(x.detailAlt)} loading="lazy" /><span class="detail-tag">局部 · Detail</span></span>` : ''}<figcaption>${h(x.caption)}</figcaption></figure>`).join('')}</div>`
+        ${(D.samples || []).length ? `<div class="itp-samples">${D.samples.map(x => `<figure class="itp-sample"><img src="${ROOT + x.image}" ${altAttr(x.alt)} />${x.detail ? `<span class="itp-detail"><img src="${ROOT + x.detail}" ${altAttr(x.detailAlt)} loading="lazy" /><span class="detail-tag">${bi({ zh: '局部', en: 'Detail' })}</span></span>` : ''}<figcaption>${h(x.caption)}</figcaption></figure>`).join('')}</div>`
           : `<div class="itp-sample itp-sample-empty">${h(D.samplePlaceholder)}</div>`}
         <p class="itp-jump"><a class="btn primary" href="#itp-versions" data-track="itp-jump-order">${ui('选版本 · 下单', 'Choose & order')} ↓</a></p>
       </section>
       <section><h2>${H(D.steps.heading)}</h2><ol class="itp-steps">${D.steps.items.map(x => `<li>${h(x)}</li>`).join('')}</ol></section>
+      ${gets}
       <section><h2>${H(PT.heading)}</h2><div class="itp-pics">${pics}</div>
         <h3>${H(PT.who.heading)}</h3>
         <div class="seg itp-who" role="group"><button class="on" aria-pressed="true">${H(PT.who.pet)}</button><button disabled aria-disabled="true" title="${esc(PT.who.personSoon.en)}">${H(PT.who.person)} · ${H(PT.who.personSoon)}</button></div></section>

@@ -67,6 +67,68 @@
       }
     ]
   },
+  "_gets说明": "“你会收到”一栏：type 是 image（图片）或 video（视频，静音循环播放；poster 是封面图）。src 文件路径，label 图下标签，alt 图片文字，note 最后一行小字。",
+  "gets": {
+    "heading": {
+      "zh": "你会收到",
+      "en": "What you'll receive"
+    },
+    "items": [
+      {
+        "type": "image",
+        "src": "into-the-painting/sample-2.jpg",
+        "label": {
+          "zh": "高清入画图（可打印）",
+          "en": "High-res picture, printable"
+        },
+        "alt": {
+          "zh": "橘猫睡在梵高《卧室》床上的整幅画",
+          "en": "The whole painting, with the ginger cat asleep on Van Gogh's bed"
+        }
+      },
+      {
+        "type": "image",
+        "src": "into-the-painting/sample-wallpaper-phone.jpg",
+        "label": {
+          "zh": "手机壁纸",
+          "en": "Phone wallpaper"
+        },
+        "alt": {
+          "zh": "做成手机壁纸的样子",
+          "en": "The picture as a phone wallpaper"
+        }
+      },
+      {
+        "type": "image",
+        "src": "into-the-painting/sample-story-card.jpg",
+        "label": {
+          "zh": "中英小故事卡",
+          "en": "Bilingual story card"
+        },
+        "alt": {
+          "zh": "中英双语的小故事卡",
+          "en": "A bilingual story card"
+        }
+      },
+      {
+        "type": "video",
+        "src": "into-the-painting/sample-walkin.mp4",
+        "poster": "into-the-painting/sample-walkin-poster.jpg",
+        "label": {
+          "zh": "10 秒“走进去”视频",
+          "en": "10-second “walk-in” video"
+        },
+        "alt": {
+          "zh": "镜头慢慢走进画里，停在猫身上",
+          "en": "The camera slowly walks into the painting and stops on the cat"
+        }
+      }
+    ],
+    "note": {
+      "zh": "以上是样片里的橘猫，你的作品会用你家宠物的照片来做。",
+      "en": "Shown with our sample cat; yours will be made from your own pet's photos."
+    }
+  },
   "paintings": {
     "heading": {
       "zh": "可选的画",
