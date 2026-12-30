@@ -95,7 +95,12 @@ CREDIT = ('<p><span lang="zh-CN">由 <a href="https://tiaz369.github.io">Tia</a>
           '<span lang="en">Created and curated by <a href="https://tiaz369.github.io">Tia</a></span></p>')
 RIGHTS = ('<p><span lang="zh-CN">画作均为公有领域，图片来源见每幅画的展签。文字与场景 ©&nbsp;2026&nbsp;Tia</span><br>'
           '<span lang="en">Paintings are in the public domain; image sources are listed with each painting. Text and scenes ©&nbsp;2026&nbsp;Tia</span></p>')
-NAV = [('artists/', '探索', 'Explore'), ('stories/', '故事', 'Stories'), ('museums/', '看真迹', 'Visit'), ('about/', '关于', 'About')]   # 和 assets/site.js 的 NAV_GROUPS 一样只有 4 项（不运行 JavaScript 时显示）
+NAV = [('artists/', '探索', 'Explore'), ('stories/', '故事', 'Stories'), ('museums/', '看真迹', 'Visit'), ('into-the-painting/', '宠物入画', 'Pet portraits'), ('about/', '关于', 'About')]   # 和 assets/site.js 的 NAV_GROUPS 一样只有 5 项（不运行 JavaScript 时显示）
+LEGAL = json.load(open(os.path.join(ROOT, 'data/legal.json'), encoding='utf-8'))   # 销售条款、隐私政策
+def legal_links(up): return '<p>' + ' · '.join(f'<a href="{up}{k}/">{e(both(LEGAL["footerLinks"][k], " "))}</a>' for k in ('terms', 'privacy')) + '</p>'
+for _k in ('terms', 'privacy'):   # 页脚链接的文字在 site.js 里也写了一份，两边要一样
+    _f = LEGAL['footerLinks'][_k]
+    if f"zh: '{_f['zh']}', en: '{_f['en']}'" not in open(os.path.join(ROOT, 'assets/site.js'), encoding='utf-8').read(): print('提醒：assets/site.js 页脚的', _k, '文字和 data/legal.json 的 footerLinks 不一样')
 def nav(up): return '<nav>' + ' · '.join(f'<a href="{up}{p}">{zh} {en}</a>' for p, zh, en in NAV) + '</nav>'
 
 # ---------- 页面外壳 ----------
@@ -158,7 +163,7 @@ def page(path, title, desc, static, script, image=OG_HOME, image_alt=OG_HOME_ALT
     <main>
 {static}
     </main>
-    <footer>{'' if path == 'about/' else CREDIT}{RIGHTS}</footer>
+    <footer>{'' if path == 'about/' else CREDIT}{RIGHTS}{legal_links(up)}</footer>
   </div>
   <!-- ↑ 自动生成结束 -->
   <script type="module">
@@ -289,7 +294,7 @@ PAGES.append(page('about/', T('关于', 'About'), t(ABOUT['intro'][0]) + ' ' + t
                   + '<h2>' + e(both(ABOUT['care']['heading'])) + '</h2>' + ''.join(para(p) for p in ABOUT['care']['items'])
                   + para(ABOUT['credit']) + ''.join(f'<p><a href="{l["url"] if l["url"].startswith(("http", "mailto:")) else "../" + l["url"]}">{e(both(l))}</a></p>' for l in ABOUT.get('links', []) if l.get('url')) + (para(ABOUT['analytics']) if ABOUT.get('analytics') else ''), site_script('../', 'about')))
 
-# “走进画里的你”预约页（不在导航和首页里；文字在 data/into-the-painting.json）
+# “走进画里的你”预约页（主导航“宠物入画”；文字在 data/into-the-painting.json）
 ITP = json.load(open(os.path.join(ROOT, 'data/into-the-painting.json'), encoding='utf-8'))
 def itp_seller():   # 卖家一行（和 site.js 一样：公司编号、注册地址填好才显示）
     S = ITP['seller']; out = {}
@@ -301,21 +306,34 @@ def itp_seller():   # 卖家一行（和 site.js 一样：公司编号、注册�
     return out
 def itp_static():
     V, C, PT = ITP['versions'], ITP['checkout'], ITP['paintings']
-    q = lambda o: {'zh': o['zh'].replace('{n}', str(V['quota'])), 'en': o['en'].replace('{n}', str(V['quota']))}
+    LG = ITP['legalLinks']; legal = {l: LG['line'][l].replace('{terms}', LG['terms'][l]).replace('{privacy}', LG['privacy'][l]) for l in ('zh', 'en')}
+    opt = {o['id']: o['name'] for o in V['format']['options']}
     pics = ''.join(f'<li>{e(both(x.get("title") or SCENES[x["scene"]]["title"]))} · {e(both(x["year"]))} · {e(both(MUSEUMS[x.get("museum") or SCENES[x["scene"]]["museum"]]["name"]))} · {e(both(x["license"]))}' + ('' if x['open'] else f' · {e(both(PT["soon"]))}') + '</li>' for x in PT['items'] if x['scene'] in SCENES)
     return ('      <h1>' + e(both(ITP['title'])) + '</h1>\n      ' + para(ITP['subtitle'])
             + '<h2>' + e(both(ITP['steps']['heading'])) + '</h2><ol>' + ''.join(f'<li>{e(both(x))}</li>' for x in ITP['steps']['items']) + '</ol>'
             + '<h2>' + e(both(ITP['gets']['heading'])) + '</h2><ul>' + ''.join(f'<li>{e(both(x["label"]))}</li>' for x in ITP['gets']['items']) + '</ul>' + para(ITP['gets']['note'])
             + '<h2>' + e(both(PT['heading'])) + f'</h2><ul>{pics}</ul>' + para({'zh': PT['who']['person']['zh'] + '：' + PT['who']['personSoon']['zh'], 'en': PT['who']['person']['en'] + ': ' + PT['who']['personSoon']['en']})
-            + '<h2>' + e(both(V['heading'])) + '</h2>' + ''.join(para({'zh': v['name']['zh'] + ' · ' + v['price'] + '：' + v['text']['zh'], 'en': v['name']['en'] + ' · ' + v['price'] + ': ' + v['text']['en']}) for v in V['items']) + para(V['includes']) + para(q(V['quotaLine']))
+            + '<h2>' + e(both(V['heading'])) + '</h2>' + ''.join(para({'zh': v['name']['zh'] + ' · ' + v['price'] + '：' + v['text']['zh'], 'en': v['name']['en'] + ' · ' + v['price'] + ': ' + v['text']['en']}) for v in V['items'])
+            + '<h3>' + e(both(V['format']['heading'])) + '</h3>' + ''.join(para({l: v['name'][l] + ' · ' + opt['print'][l] + ' · ' + v['pricePrint'] + ('：' if l == 'zh' else ': ') + v['textPrint'][l] for l in ('zh', 'en')}) for v in V['items']) + para(V['format']['printNote'])
+            + para(V['includes']) + '<h3>' + e(both(V['extras']['heading'])) + '</h3>' + ''.join(para(x) for x in V['extras']['items']) + para(V['quotaLine'])
             + '<h2>' + e(both(ITP['upload']['heading'])) + '</h2>' + ''.join(para(x) for x in ITP['upload']['items'])
-            + '<h2>' + e(both(C['heading'])) + '</h2>' + ''.join(para(x) for x in C['boxes'])
+            + '<h2>' + e(both(C['heading'])) + '</h2>' + para(legal) + ''.join(para(x) for x in C['boxes'])
             + '<h2>' + e(both(ITP['promise']['heading'])) + '</h2>' + ''.join(para(x) for x in ITP['promise']['items']) + ''.join(para(x) for x in ([ITP['privacy']] if isinstance(ITP['privacy'], dict) else ITP['privacy']))
             + '<h2>' + e(both(ITP['faq']['heading'])) + '</h2>' + ''.join(f'<h3>{e(both(f["q"]))}</h3>' + para(f['a']) for f in ITP['faq']['items'])
             + (f'<h2>{e(both(ITP["contact"]["label"]))}</h2><p><a href="mailto:{e(ITP["contact"]["email"])}">{e(ITP["contact"]["email"])}</a></p>' if ITP.get('contact') else '')
             + (para(itp_seller()) if ITP.get('seller') else '') + para(ITP['disclaimer']))
 PAGES.append(page('into-the-painting/', T(ITP['title']['zh'], ITP['title']['en']), both(ITP['subtitle'], ' '), itp_static(), site_script('../', 'into-the-painting'),
                    image=OG_ITP, image_alt=both(ITP['samples'][0]['alt'], ' · ')))
+
+# ---------- 销售条款 /terms/、隐私政策 /privacy/（文字在 data/legal.json） ----------
+_y, _m, _d = map(int, LEGAL['updated'].split('-'))
+_date = {'zh': f'{_y} 年 {_m} 月 {_d} 日', 'en': f"{_d} {'January February March April May June July August September October November December'.split()[_m - 1]} {_y}"}
+for _k in ('terms', 'privacy'):
+    L = LEGAL[_k]
+    PAGES.append(page(_k + '/', T(L['title']['zh'], L['title']['en']), both(L['intro'], ' '),
+                      '      <h1>' + e(both(L['title'])) + '</h1>\n      ' + para({l: LEGAL['updatedLabel'][l].replace('{date}', _date[l]) for l in ('zh', 'en')}) + para(L['intro'])
+                      + ''.join('<h2>' + e(both(s['h'])) + '</h2>' + ''.join(para(x) for x in s['p']) for s in L['sections'])
+                      + (para({l: L['icoLine'][l].replace('{no}', LEGAL['icoNo']) for l in ('zh', 'en')}) if L.get('icoLine') and LEGAL.get('icoNo') else ''), site_script('../', _k)))
 
 # ---------- 生平（画家页）和时间线 ----------
 def year_of(s):

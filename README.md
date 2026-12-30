@@ -37,6 +37,7 @@ walk-into-paintings/
 │   └── style.css         共用的样式（配色、字体）
 ├── data/scenes.json      所有场景的登记表，首页、筛选和地图都读这里
 ├── data/about.json       关于页的文字
+├── data/legal.json       销售条款（/terms/）和隐私政策（/privacy/）的文字
 ├── data/life/            画家页“生平”（每位画家一个文件，比如 van-gogh.json）
 ├── tools/build.py        把每页的文字写进 html（给搜索引擎看），并生成 sitemap.xml、404.html
 ├── tools/check_scenes.py 检查每个场景是否符合模板（build.py 会自动运行）

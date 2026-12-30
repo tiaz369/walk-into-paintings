@@ -1,0 +1,319 @@
+{
+  "_说明": "销售条款（/terms/）和隐私政策（/privacy/）的全部文字（Tia 2026-12-30 确认）。每段都有中英文。英文版为准（prevails 那一句）。updated 是最后更新日期，改了内容就改日期。icoNo 是 ICO 登记号，空着时不显示那一行。",
+  "updated": "2026-12-30",
+  "icoNo": "",
+  "terms": {
+    "title": {
+      "zh": "销售条款",
+      "en": "Terms of Sale"
+    },
+    "intro": {
+      "zh": "这些条款适用于“走进画里的你 / Into the Painting”的所有订单。下单即表示你同意这些条款。中文为翻译，如有不一致，以英文为准。",
+      "en": "These terms apply to every Into the Painting order. By placing an order you agree to them. The Chinese text is a translation; if the two differ, the English version prevails."
+    },
+    "sections": [
+      {
+        "h": {
+          "zh": "1. 我们是谁",
+          "en": "1. Who we are"
+        },
+        "p": [
+          {
+            "zh": "订单由 NexArt Ltd 提供。NexArt Ltd 是在英格兰及威尔士注册的公司，编号 14951786，注册地址 167-169 Great Portland Street, 5th Floor, London, England, W1W 5PF。联系邮箱：hello@walkintopaintings.com。",
+            "en": "Orders are provided by NexArt Ltd, a company registered in England and Wales (company no. 14951786), registered office 167-169 Great Portland Street, 5th Floor, London, England, W1W 5PF. Email: hello@walkintopaintings.com."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "2. 你买到的是什么",
+          "en": "2. What you are buying"
+        },
+        "p": [
+          {
+            "zh": "一份定制数字作品：我们把你的宠物放进你选的公有领域名画里。原画一笔不改，宠物部分是数字加工示意。每份包含：高清入画图（可打印）、手机壁纸、中英小故事卡、10 秒“走进去”视频。",
+            "en": "A personalised digital artwork: we place your pet into the public-domain painting you choose. The painting itself is not changed; the pet is digitally added, as an illustration. Each order includes a high-resolution picture (printable), a phone wallpaper, a bilingual story card and a 10-second “walk-in” video."
+          },
+          {
+            "zh": "如果你选了实体画：每幅画另加一张 A4 艺术微喷画（Hahnemühle German Etching 310g 艺术纸，不带框），画面按原画比例放在 A4 纸上，四周留白。由我们在英国的印刷合作方印制并寄出，只寄英国地址，含运费。",
+            "en": "If you choose a print: each painting also comes as an A4 giclée art print (Hahnemühle German Etching 310gsm paper, unframed). The picture keeps the painting's proportions and sits on the A4 sheet with a white border. It is printed and posted by our UK print partner, to UK addresses only, with delivery included."
+          },
+          {
+            "zh": "如果你加了第二只宠物：两只宠物会一起放进你选的每一幅画里。",
+            "en": "If you add a second pet: both pets go into each painting you choose."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "3. 价格和付款",
+          "en": "3. Prices and payment"
+        },
+        "p": [
+          {
+            "zh": "价格以英镑显示，就是你要付的全部金额，实体画的英国运费已经包含在内。付款通过 Stripe 完成，我们看不到你的银行卡信息。付款成功后，合同成立。",
+            "en": "Prices are shown in pounds sterling and are the total you pay; UK delivery for prints is included. Payment is taken by Stripe, and we never see your card details. The contract is made once your payment goes through."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "4. 制作和交付",
+          "en": "4. Making and delivery"
+        },
+        "p": [
+          {
+            "zh": "付款后，我们会发邮件（hello@walkintopaintings.com）告诉你怎么发宠物照片。收到照片后 48 小时内发预览，你确认后 2 天内交付全部文件。",
+            "en": "After payment we email you (from hello@walkintopaintings.com) with how to send your pet's photos. You get a preview within 48 hours of us receiving your photos, and all the files within 2 days of your approval."
+          },
+          {
+            "zh": "文件通过下载链接发送，链接 30 天内有效，请及时保存。",
+            "en": "Files are sent as a download link, which works for 30 days. Please save them in time."
+          },
+          {
+            "zh": "实体画在你确认预览后开始印制，通常 5–7 个工作日寄到。",
+            "en": "Prints are made once you approve the preview and usually arrive within 5–7 working days."
+          },
+          {
+            "zh": "照片不清楚、或者宠物放不进这幅画时，我们会先告诉你，可以换照片、换画，或者全额退款。",
+            "en": "If a photo is not clear enough, or your pet will not fit the scene, we will tell you first. You can send another photo, choose another painting, or have a full refund."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "5. 修改",
+          "en": "5. Edits"
+        },
+        "p": [
+          {
+            "zh": "可以免费修改 1 次，之后每次 £5。实体画按你最后确认的版本印制，印制后不能再改。",
+            "en": "One free edit, then £5 each. Prints are made from the version you approve last and cannot be changed once printed."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "6. 取消和退款",
+          "en": "6. Cancelling and refunds"
+        },
+        "p": [
+          {
+            "zh": "作品是按你的宠物定制的。下单时你同意我们马上开始制作，并且明白：作品交付后，你将不再享有 14 天无理由取消权；交付前取消，需按已完成的部分付费。实体画是定制商品，印制后不能无理由退货。",
+            "en": "Each artwork is made for your pet. When you order, you ask us to start straight away and accept that you lose your 14-day right to cancel once it is delivered; if you cancel before then, you pay for the work already done. Prints are personalised goods and cannot be returned for a change of mind once printed."
+          },
+          {
+            "zh": "主观上不喜欢，不退款。作品不符合描述或有缺陷时，我们会先修改；仍不行，可以降价或退款。你的法定权利不受影响。",
+            "en": "No refund if you simply dislike it. If it does not match the description or is faulty, we will amend it first; if that still is not right, a price reduction or refund may apply. Your statutory rights are not affected."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "7. 实体画损坏或没收到",
+          "en": "7. Damaged or missing prints"
+        },
+        "p": [
+          {
+            "zh": "实体画寄到时有损坏，请在收到后 14 天内发照片到 hello@walkintopaintings.com，我们免费重印。预计送达日后 10 个工作日还没收到，请告诉我们，我们免费重寄。",
+            "en": "If your print arrives damaged, email a photo to hello@walkintopaintings.com within 14 days of receiving it and we will reprint it free. If it has not arrived 10 working days after the expected date, tell us and we will send another free."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "8. 送礼",
+          "en": "8. Gifts"
+        },
+        "p": [
+          {
+            "zh": "送礼时，付款后我们会把电子礼品卡发给你，你可以转给收礼人。你可以让我们在指定日期的早上把作品发到收礼人的邮箱；实体画可以直接寄到收礼人的英国地址。礼品订单请在付款后 6 个月内发来照片。",
+            "en": "For a gift, we email you a digital gift card after payment, which you can pass on. We can send the finished artwork to the recipient's email on the morning of a date you choose, and a print can be posted straight to the recipient's UK address. Please send the photos within 6 months of payment."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "9. 照片和使用",
+          "en": "9. Your photos and use"
+        },
+        "p": [
+          {
+            "zh": "请只发你拍的、或者你有权使用的照片。照片里的人会被裁掉。作品供你个人使用，可以打印、送人、发到社交媒体，不能用来卖。",
+            "en": "Please only send photos you took or have the right to use. Any people in them are cropped out. The artwork is for personal use: you may print it, give it as a gift and share it on social media, but not sell it."
+          },
+          {
+            "zh": "没有你的书面同意，我们不会把你的作品或照片放到网站、社交媒体或任何公开的地方。照片怎么处理，见隐私政策。",
+            "en": "We never put your artwork or photos on our website, social media or anywhere public without your written consent. How we handle photos is set out in our Privacy Policy."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "10. 责任",
+          "en": "10. Our responsibility"
+        },
+        "p": [
+          {
+            "zh": "我们对订单的责任以你付的金额为限。法律不允许限制的责任（比如因疏忽造成的人身伤害），不受这条限制。",
+            "en": "Our responsibility for an order is limited to the amount you paid. This does not limit anything the law does not allow us to limit, such as death or personal injury caused by negligence."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "11. 法律",
+          "en": "11. Law"
+        },
+        "p": [
+          {
+            "zh": "这些条款适用英格兰及威尔士法律。有问题请先发邮件给我们，我们会尽快回复。",
+            "en": "These terms are governed by the law of England and Wales. If something goes wrong, please email us first and we will reply as soon as we can."
+          }
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": {
+      "zh": "隐私政策",
+      "en": "Privacy Policy"
+    },
+    "intro": {
+      "zh": "这份政策说明走进名画（walkintopaintings.com）怎么处理你的个人信息。中文为翻译，如有不一致，以英文为准。",
+      "en": "This policy explains how Walk into Paintings (walkintopaintings.com) handles your personal information. The Chinese text is a translation; if the two differ, the English version prevails."
+    },
+    "sections": [
+      {
+        "h": {
+          "zh": "1. 谁负责你的信息",
+          "en": "1. Who is responsible"
+        },
+        "p": [
+          {
+            "zh": "NexArt Ltd（英格兰及威尔士注册公司，编号 14951786，注册地址 167-169 Great Portland Street, 5th Floor, London, England, W1W 5PF）是你个人信息的控制者。有任何问题，请发邮件到 hello@walkintopaintings.com。",
+            "en": "NexArt Ltd (registered in England and Wales, company no. 14951786, registered office 167-169 Great Portland Street, 5th Floor, London, England, W1W 5PF) is the controller of your personal information. For any question, email hello@walkintopaintings.com."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "2. 只是看网站时",
+          "en": "2. When you just browse"
+        },
+        "p": [
+          {
+            "zh": "本站使用 GoatCounter 统计访问量，不使用 cookie，不收集个人信息。“我的画廊”“护照”这类功能只存在你自己的浏览器里，我们看不到。",
+            "en": "We use GoatCounter for simple visit counts. No cookies, no personal data. Features such as My Gallery and the passport are stored only in your own browser, and we cannot see them."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "3. 订阅新画通知时",
+          "en": "3. When you subscribe"
+        },
+        "p": [
+          {
+            "zh": "订阅邮箱只用来发新画通知，保存在邮件服务 Kit（服务器可能在美国），每封邮件都可以退订。法律依据：你的同意。",
+            "en": "Your email is only used to tell you about new paintings. It is stored with our email service, Kit (whose servers may be in the US), and every email has an unsubscribe link. Legal basis: your consent."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "4. 下单时",
+          "en": "4. When you order"
+        },
+        "p": [
+          {
+            "zh": "我们会收到：你的名字、邮箱、订单内容（选的画、版本、宠物名字、是否送礼）；选实体画时，还有收件人名字和英国地址；以及你发来的宠物照片。银行卡信息由 Stripe 处理，我们看不到。",
+            "en": "We receive your name, email and order details (painting, version, pet's name, whether it is a gift); for a print, the recipient's name and UK address; and the pet photos you send. Card details are handled by Stripe, and we never see them."
+          },
+          {
+            "zh": "这些信息只用来完成你的订单、和你联系、以及按法律保存财务记录。我们不卖你的信息，也不用来发广告。法律依据：履行合同；保存财务记录是法律义务。",
+            "en": "We use this only to make and deliver your order, to contact you about it, and to keep the financial records the law requires. We never sell your information or use it for advertising. Legal basis: to perform our contract with you, and our legal obligation to keep financial records."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "5. 谁会接触到你的信息",
+          "en": "5. Who else handles it"
+        },
+        "p": [
+          {
+            "zh": "我们只把完成订单需要的信息交给这些服务商：Stripe（付款）；Google（邮件和文件交付）；第三方图像处理工具（制作作品，只收到宠物照片，可能在美国）；选实体画时，我们在英国的印刷合作方（只收到印刷文件、收件人名字和地址）。",
+            "en": "We share only what each needs to complete your order: Stripe (payment); Google (email and file delivery); third-party image-processing tools (to make the artwork; they receive only the pet photos and may be in the US); and, for prints, our UK print partner (who receives only the print file and the recipient's name and address)."
+          },
+          {
+            "zh": "信息传到英国以外时，我们只用有合法保护措施的服务商，比如英国认可的数据传输条款。",
+            "en": "Where information goes outside the UK, we only use providers with lawful safeguards in place, such as UK-approved data transfer terms."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "6. 保存多久",
+          "en": "6. How long we keep it"
+        },
+        "p": [
+          {
+            "zh": "宠物照片和作品文件：交付后 30 天内删除。照片里的人会被裁掉。",
+            "en": "Pet photos and artwork files: deleted within 30 days of delivery. Any people in the photos are cropped out."
+          },
+          {
+            "zh": "订单和付款记录：按英国公司法律保存 6 年，然后删除。",
+            "en": "Order and payment records: kept for 6 years, as UK company law requires, then deleted."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "7. 你的权利",
+          "en": "7. Your rights"
+        },
+        "p": [
+          {
+            "zh": "你可以要求查看、更正或删除你的信息，也可以反对或限制我们使用。发邮件到 hello@walkintopaintings.com，我们会在一个月内回复。",
+            "en": "You can ask to see, correct or delete your information, or object to or restrict how we use it. Email hello@walkintopaintings.com and we will reply within one month."
+          },
+          {
+            "zh": "如果你对我们的处理不满意，可以向英国信息专员办公室（ICO，ico.org.uk）投诉。",
+            "en": "If you are unhappy with how we handle your information, you can complain to the Information Commissioner's Office (ICO, ico.org.uk)."
+          }
+        ]
+      },
+      {
+        "h": {
+          "zh": "8. 政策更新",
+          "en": "8. Changes"
+        },
+        "p": [
+          {
+            "zh": "政策有变动时，我们会更新这个页面和最上面的日期。",
+            "en": "If this policy changes, we will update this page and the date at the top."
+          }
+        ]
+      }
+    ],
+    "icoLine": {
+      "zh": "ICO 登记号：{no}",
+      "en": "ICO registration number: {no}"
+    }
+  },
+  "updatedLabel": {
+    "zh": "最后更新：{date}",
+    "en": "Last updated: {date}"
+  },
+  "footerLinks": {
+    "terms": {
+      "zh": "销售条款",
+      "en": "Terms"
+    },
+    "privacy": {
+      "zh": "隐私政策",
+      "en": "Privacy"
+    }
+  }
+}

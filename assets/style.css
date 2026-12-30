@@ -932,12 +932,12 @@ body.lang-both .story-time .en { display: block; margin-left: 1.6em; font-size: 
 .nav-menu a { display: block; padding: 7px 10px; border-radius: 5px; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .nav-menu a:hover, .nav-menu a.on { background: var(--paper-2); }
 .nav-group.open .nav-menu { display: block; }
-@media (hover: hover) and (min-width: 761px) { .nav-group:hover .nav-menu { display: block; } }
+@media (hover: hover) and (min-width: 941px) { .nav-group:hover .nav-menu { display: block; } }
 .nav-icons { gap: 8px; }
 .nav-lang .seg button { padding: 3px 8px; font-size: 11px; }
 .nav-toggle { display: none; border: 1px solid var(--line); background: none; color: var(--ink); border-radius: 6px; width: 34px; height: 32px; font-size: 16px; cursor: pointer; }
 .nav-lang-m { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 940px) {   /* 五项导航放不下的宽度（手机、平板竖屏）：收进 ☰ 菜单 */
   .site-header { flex-wrap: wrap; }
   .site-nav { display: none; order: 3; width: 100%; margin: 6px 0 0; flex-direction: column; align-items: stretch; gap: 0; border-top: 1px solid var(--line); padding-top: 6px; }
   .site-header.nav-open .site-nav { display: flex; }
@@ -973,7 +973,7 @@ body.lang-both .door-name > .en { display: block; font-size: .66em; color: var(-
 }
 .door-pic, .series-card .artist-cover { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
 .door-pic img, .series-card .artist-cover img { display: block; width: 100%; object-fit: cover; }
-@media (max-width: 760px) { .site-nav a.nav-top { color: var(--ink); } }
+@media (max-width: 940px) { .site-nav a.nav-top { color: var(--ink); } }
 
 /* 独家发现“桌边的人”：人物头上的名字（engine.js 的 names） */
 .name-tags { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
@@ -1235,6 +1235,37 @@ body.lang-both .btn-en { display: inline; color: inherit; opacity: .7; font-size
 .itp-ver-name { font-size: 18px; margin: 0 0 6px; }
 .itp-price { float: right; font-weight: 500; }
 .itp-quota { font-weight: 500; }
+.itp [hidden] { display: none !important; }   /* 电子版 / 实体画：没选的那种不显示 */
+.itp-format { margin-bottom: 16px; }
+.itp-format button { font-size: 14px; padding: 9px 16px; }
+.itp-format button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 999px; }
+.itp-print-note { margin-bottom: 20px; font-size: 13px; color: var(--muted); }
+.itp-print-note p { margin: 0 0 12px; }
+.itp-legal a { color: var(--ink); text-underline-offset: 3px; }
+/* 条款页、隐私页：和关于页一样，小标题间距紧一点 */
+.legal-hero { padding-bottom: 32px; }
+.legal-updated { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+.legal-updated span { display: block; }
+.about.legal h2 { margin: 44px 0 12px; }
+.site-footer .legal-links { display: block; }
+.site-footer .legal-links a { color: inherit; text-underline-offset: 3px; }
+/* 主导航“宠物入画”；手机页眉上的小链接“入画” */
+.site-nav a.nav-top.nav-pets { color: var(--accent); }
+.site-nav a.nav-top.nav-pets:hover, .site-nav a.nav-top.nav-pets.on { color: var(--ink); }
+.nav-icons a.nav-pets-m { display: none; }
+@media (max-width: 940px) {
+  .site-nav a.nav-pets { justify-content: flex-start; }
+  .nav-icons a.nav-pets-m { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent); white-space: nowrap; text-decoration: none; }
+  .nav-icons a.nav-pets-m.on { color: var(--ink); }
+}
+@media (max-width: 500px) {   /* 手机：多了“入画”，页眉收紧，尽量保持一行 */
+  body.lang-en .site-header .brand { font-size: 17px; }
+  .site-header { gap: 6px; }
+  .site-header .brand small { display: none; }
+  .nav-icons { gap: 4px; }
+  .nav-icons a.nav-random { padding: 4px 7px; gap: 5px; }
+}
+@media (max-width: 360px) { .nav-random .dot { display: none; } }
 .itp-list { padding-left: 1.2em; line-height: 1.9; }
 .itp-check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; line-height: 1.6; cursor: pointer; }
 .itp-check input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
