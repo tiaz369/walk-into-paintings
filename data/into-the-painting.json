@@ -8,21 +8,34 @@
     "zh": "画里的每一笔都是原作，只有 TA 是新来的。",
     "en": "Every brushstroke is the original, except the one who just arrived."
   },
-  "sample": {
-    "_说明": "样片：Tia 有了经同意的样片后，把 image 写成图片路径（不要放顾客照片，只放经同意公开的样片），caption 写说明。image 为空时显示占位框。",
-    "image": "into-the-painting/sample-1.jpg",
-    "alt": {
-      "zh": "一只金毛走进了莫奈《干草堆（夏末）》",
-      "en": "A golden retriever in Monet's Stacks of Wheat (End of Summer)"
+  "_samples说明": "样片（按顺序显示，电脑上并排，手机上上下排列）：image 图片路径（不要放顾客照片，只放经同意公开的样片），alt 图片文字，caption 图下说明。samples 为空（[]）时显示 samplePlaceholder 占位框。",
+  "samples": [
+    {
+      "image": "into-the-painting/sample-1.jpg",
+      "alt": {
+        "zh": "一只金毛走进了莫奈《干草堆（夏末）》",
+        "en": "A golden retriever in Monet's Stacks of Wheat (End of Summer)"
+      },
+      "caption": {
+        "zh": "样片：一只金毛走进莫奈《干草堆（夏末）》。原画一笔未动，宠物部分为数字加工示意。",
+        "en": "Sample: a golden retriever steps into Monet's Stacks of Wheat (End of Summer). The painting is untouched; the pet is digitally added, as an illustration."
+      }
     },
-    "caption": {
-      "zh": "样片：一只金毛走进莫奈《干草堆（夏末）》。原画一笔未动，宠物部分为数字加工示意。",
-      "en": "Sample: a golden retriever steps into Monet's Stacks of Wheat (End of Summer). The painting is untouched; the pet is digitally added, as an illustration."
-    },
-    "placeholder": {
-      "zh": "样片即将补上",
-      "en": "Sample coming soon"
+    {
+      "image": "into-the-painting/sample-2.jpg",
+      "alt": {
+        "zh": "一只橘猫睡在梵高《卧室》的红色床毯上",
+        "en": "A ginger cat asleep on the red blanket in Van Gogh's The Bedroom"
+      },
+      "caption": {
+        "zh": "样片：一只橘猫走进梵高《卧室》（1889）。原画一笔未动，宠物部分为数字加工示意。猫咪照片来自 Wikimedia Commons（CC0）。",
+        "en": "Sample: a ginger cat steps into Van Gogh's The Bedroom (1889). The painting is untouched; the cat is digitally added, as an illustration. Cat photo: Wikimedia Commons (CC0)."
+      }
     }
+  ],
+  "samplePlaceholder": {
+    "zh": "样片即将补上",
+    "en": "Sample coming soon"
   },
   "steps": {
     "heading": {

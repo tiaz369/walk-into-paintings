@@ -1198,6 +1198,9 @@ body.lang-both .btn-en { display: inline; color: inherit; opacity: .7; font-size
 .itp h1 { margin-bottom: 8px; }
 .itp .itp-sub { color: var(--muted); font-size: 17px; }
 .itp-sample { margin: 24px 0 0; }
+.itp-samples { display: grid; gap: 24px; margin-top: 24px; align-items: start; }   /* 样片：手机上下排，电脑两张并排 */
+.itp-samples .itp-sample { margin: 0; }
+@media (min-width: 700px) { .itp-samples:has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; } }
 .itp-sample img { width: 100%; height: auto; border-radius: 4px; display: block; }
 .itp-sample figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .itp-jump { margin: 20px 0 0; text-align: center; }   /* 首屏样片下面的“选版本 · 下单 ↓” */
