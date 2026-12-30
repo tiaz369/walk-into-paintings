@@ -793,7 +793,7 @@ const PAGES = {
     main.innerHTML = `<div class="wrap itp">
       <section class="itp-hero">
         <h1>${H(D.title)}</h1>${p(D.subtitle, 'itp-sub')}
-        ${(D.samples || []).length ? `<div class="itp-samples">${D.samples.map(x => `<figure class="itp-sample"><img src="${ROOT + x.image}" ${altAttr(x.alt)} /><figcaption>${h(x.caption)}</figcaption></figure>`).join('')}</div>`
+        ${(D.samples || []).length ? `<div class="itp-samples">${D.samples.map(x => `<figure class="itp-sample"><img src="${ROOT + x.image}" ${altAttr(x.alt)} />${x.detail ? `<span class="itp-detail"><img src="${ROOT + x.detail}" ${altAttr(x.detailAlt)} loading="lazy" /><span class="detail-tag">局部 · Detail</span></span>` : ''}<figcaption>${h(x.caption)}</figcaption></figure>`).join('')}</div>`
           : `<div class="itp-sample itp-sample-empty">${h(D.samplePlaceholder)}</div>`}
         <p class="itp-jump"><a class="btn primary" href="#itp-versions" data-track="itp-jump-order">${ui('选版本 · 下单', 'Choose & order')} ↓</a></p>
       </section>
