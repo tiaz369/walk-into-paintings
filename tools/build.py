@@ -314,7 +314,7 @@ def itp_static():
             + (f'<h2>{e(both(ITP["contact"]["label"]))}</h2><p><a href="mailto:{e(ITP["contact"]["email"])}">{e(ITP["contact"]["email"])}</a></p>' if ITP.get('contact') else '')
             + (para(itp_seller()) if ITP.get('seller') else '') + para(ITP['disclaimer']))
 PAGES.append(page('into-the-painting/', T(ITP['title']['zh'], ITP['title']['en']), both(ITP['subtitle'], ' '), itp_static(), site_script('../', 'into-the-painting'),
-                   image=OG_ITP, image_alt=both(ITP['sample']['alt'], ' · ')))
+                   image=OG_ITP, image_alt=both(ITP['samples'][0]['alt'], ' · ')))
 
 # ---------- 生平（画家页）和时间线 ----------
 def year_of(s):

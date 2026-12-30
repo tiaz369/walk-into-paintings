@@ -768,7 +768,7 @@ const PAGES = {
     const D = await getJSON('into-the-painting.json');
     const h = o => bi(o, ' / '), H = o => ui(o.zh, o.en);   // h：正文里的双语（中文 / English，一样时只写一次）；H：标题和按钮（和全站一样）
     const p = (o, cls = '') => `<p class="zh ${cls}">${esc(o.zh)}</p><p class="en ${cls}">${esc(o.en)}</p>`;
-    const S = D.sample, V = D.versions, C = D.checkout, PT = D.paintings;
+    const V = D.versions, C = D.checkout, PT = D.paintings;
     const placeholder = l => !l || l.startsWith('#');
     const pics = PT.items.map(it => {
       const s = R.sceneById[it.scene]; if (!s) return '';
@@ -793,8 +793,8 @@ const PAGES = {
     main.innerHTML = `<div class="wrap itp">
       <section class="itp-hero">
         <h1>${H(D.title)}</h1>${p(D.subtitle, 'itp-sub')}
-        ${S.image ? `<figure class="itp-sample"><img src="${ROOT + S.image}" ${altAttr(S.alt)} /><figcaption>${h(S.caption)}</figcaption></figure>`
-          : `<div class="itp-sample itp-sample-empty">${h(S.placeholder)}</div>`}
+        ${(D.samples || []).length ? `<div class="itp-samples">${D.samples.map(x => `<figure class="itp-sample"><img src="${ROOT + x.image}" ${altAttr(x.alt)} /><figcaption>${h(x.caption)}</figcaption></figure>`).join('')}</div>`
+          : `<div class="itp-sample itp-sample-empty">${h(D.samplePlaceholder)}</div>`}
         <p class="itp-jump"><a class="btn primary" href="#itp-versions" data-track="itp-jump-order">${ui('选版本 · 下单', 'Choose & order')} ↓</a></p>
       </section>
       <section><h2>${H(D.steps.heading)}</h2><ol class="itp-steps">${D.steps.items.map(x => `<li>${h(x)}</li>`).join('')}</ol></section>
