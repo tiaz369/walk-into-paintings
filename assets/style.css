@@ -1267,6 +1267,12 @@ body.lang-both .btn-en { display: inline; color: inherit; opacity: .7; font-size
 }
 @media (max-width: 360px) { .nav-random .dot { display: none; } }
 .itp-list { padding-left: 1.2em; line-height: 1.9; }
+.itp-extras li { margin-bottom: 10px; }
+.itp-extras li > span { display: block; }   /* 双语时中文一行、英文另起一行 */
+.itp-extra-pic { margin: 12px 0 0; max-width: 360px; }
+.itp-extra-pic img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+.itp-extra-pic figcaption { font-size: 13px; line-height: 1.6; margin-top: 8px; text-align: center; }
+@media (max-width: 640px) { .itp-extra-pic { max-width: none; margin-left: -1.2em; } }   /* 手机：占满正文宽度 */
 .itp-check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; line-height: 1.6; cursor: pointer; }
 .itp-check input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
 .itp-tick { font-size: 13px; color: var(--muted); }

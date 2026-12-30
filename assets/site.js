@@ -812,7 +812,7 @@ const PAGES = {
       : `<a class="btn primary itp-pay is-locked" role="button" aria-disabled="true" data-href="${esc(linkOf(v, f))}" data-ver="${v.id}${isPrint(f) ? '-print' : ''}" ${fmtAttr(f)}>${H(C.pay)} · ${H(v.name)} · ${esc(priceOf(v, f))} →</a>`).join('')).join('');
     const formatHTML = F ? `<h3>${H(F.heading)}</h3><div class="seg itp-format" role="group" aria-label="${esc(F.heading.zh)} · ${esc(F.heading.en)}">${F.options.map((o, i) => `<button type="button" data-format="${o.id}" class="${i ? '' : 'on'}" aria-pressed="${!i}">${H(o.name)}</button>`).join('')}</div>
         <div class="itp-print-note" data-fmt="print" hidden>${p(F.printNote)}</div>` : '';
-    const extras = V.extras ? `<h3>${H(V.extras.heading)}</h3><ul class="itp-list">${V.extras.items.map(x => `<li>${h(x)}</li>`).join('')}</ul>` : '';
+    const extras = V.extras ? `<h3>${H(V.extras.heading)}</h3><ul class="itp-list itp-extras">${V.extras.items.map(x => `<li><span class="zh">${esc(x.zh)}</span><span class="en">${esc(x.en)}</span>${x.image ? `<figure class="itp-extra-pic"><a href="${ROOT + x.image}" target="_blank" rel="noopener"><img src="${ROOT + x.image}" ${altAttr(x.imageAlt)} loading="lazy" /></a>${x.imageCaption ? `<figcaption>${h(x.imageCaption)}</figcaption>` : ''}</figure>` : ''}</li>`).join('')}</ul>` : '';
     // “下单前请看 销售条款 和 隐私政策”
     const LG = D.legalLinks, legalLine = l => esc(LG.line[l]).replace('{terms}', `<a href="${ROOT}terms/">${esc(LG.terms[l])}</a>`).replace('{privacy}', `<a href="${ROOT}privacy/">${esc(LG.privacy[l])}</a>`);
     const legal = LG ? `<p class="zh itp-legal">${legalLine('zh')}</p><p class="en itp-legal">${legalLine('en')}</p>` : '';
