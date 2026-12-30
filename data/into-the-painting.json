@@ -49,7 +49,7 @@
       "zh": "可选的画",
       "en": "Paintings to choose from"
     },
-    "_说明": "scene 是场景 id（封面图、画名、馆藏从登记表读）；open 为 false 时显示“即将开放”，不可选。license 是图片授权。",
+    "_说明": "scene 是场景 id（封面图、画名、馆藏从登记表读）；open 为 false 时显示“即将开放”，不可选。cover、museum、title 可以不写；写了就代替登记表里的图、馆藏、画名（同一场景的另一个版本用）。license 是图片授权。",
     "items": [
       {
         "scene": "stacks-sunset-snow",
@@ -100,11 +100,17 @@
         }
       },
       {
-        "scene": "two-sisters",
+        "scene": "bedroom",
         "open": true,
+        "cover": "scenes/bedroom/images/v1889-chicago.jpg",
+        "museum": "art-institute-chicago",
+        "title": {
+          "zh": "卧室（1889 年版）",
+          "en": "The Bedroom (1889 version)"
+        },
         "year": {
-          "zh": "1881年",
-          "en": "1881"
+          "zh": "1889年",
+          "en": "1889"
         },
         "license": {
           "zh": "CC0",

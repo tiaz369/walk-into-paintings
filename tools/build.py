@@ -302,7 +302,7 @@ def itp_seller():   # 卖家一行（和 site.js 一样：公司编号、注册�
 def itp_static():
     V, C, PT = ITP['versions'], ITP['checkout'], ITP['paintings']
     q = lambda o: {'zh': o['zh'].replace('{n}', str(V['quota'])), 'en': o['en'].replace('{n}', str(V['quota']))}
-    pics = ''.join(f'<li>{e(both(SCENES[x["scene"]]["title"]))} · {e(both(x["year"]))} · {e(both(MUSEUMS[SCENES[x["scene"]]["museum"]]["name"]))} · {e(both(x["license"]))}' + ('' if x['open'] else f' · {e(both(PT["soon"]))}') + '</li>' for x in PT['items'] if x['scene'] in SCENES)
+    pics = ''.join(f'<li>{e(both(x.get("title") or SCENES[x["scene"]]["title"]))} · {e(both(x["year"]))} · {e(both(MUSEUMS[x.get("museum") or SCENES[x["scene"]]["museum"]]["name"]))} · {e(both(x["license"]))}' + ('' if x['open'] else f' · {e(both(PT["soon"]))}') + '</li>' for x in PT['items'] if x['scene'] in SCENES)
     return ('      <h1>' + e(both(ITP['title'])) + '</h1>\n      ' + para(ITP['subtitle'])
             + '<h2>' + e(both(ITP['steps']['heading'])) + '</h2><ol>' + ''.join(f'<li>{e(both(x))}</li>' for x in ITP['steps']['items']) + '</ol>'
             + '<h2>' + e(both(PT['heading'])) + f'</h2><ul>{pics}</ul>' + para({'zh': PT['who']['person']['zh'] + '：' + PT['who']['personSoon']['zh'], 'en': PT['who']['person']['en'] + ': ' + PT['who']['personSoon']['en']})

@@ -558,7 +558,7 @@ const PAGES = {
           <div class="hero-tap">${ui('点画里的东西，发现故事', 'Tap things in the painting to discover their stories')}</div>
           <div class="hero-btns"><a class="btn primary hero-enter" href="${sceneUrl(pick)}">${ui('走进画里', 'Step into the painting')}</a>
             <button class="btn" id="surprise" data-track="surprise-me">🎲 ${ui('今天看哪幅', 'Which one today?')}</button></div>
-          <a class="btn itp-banner" href="${ROOT}into-the-painting/" data-track="itp-home-banner">${ui('🐾 把你的宠物送进一幅名画 · £19 起 →', '🐾 Put your pet in a famous painting · From £19 →')}</a>
+          <a class="btn itp-banner" href="${ROOT}into-the-painting/" data-track="itp-home-banner"><span class="zh">🐾 把你的宠物送进一幅名画 · <span class="itp-banner-price">£19 起 →</span></span><span class="en-ui">🐾 Put your pet in a famous painting · <span class="itp-banner-price">From £19 →</span></span></a>
           <div class="label">${labelOf(R, pick)}${pick.imageSource ? '<br>' + imageSourceHTML(pick.imageSource) : ''}</div>
         </div>
       </section>
@@ -772,10 +772,10 @@ const PAGES = {
     const placeholder = l => !l || l.startsWith('#');
     const pics = PT.items.map(it => {
       const s = R.sceneById[it.scene]; if (!s) return '';
-      const m = R.museumById[s.museum], live = it.open && s.status === 'live';
+      const m = R.museumById[it.museum || s.museum], t = it.title || s.title, live = it.open && s.status === 'live';   // 可以选填 cover、museum、title，代替登记表里的
       return `<div class="itp-pic${live ? '' : ' is-soon'}">
-        ${live ? `<a href="${sceneUrl(s)}" class="itp-pic-img">` : '<span class="itp-pic-img">'}<img src="${ROOT + s.cover}" ${altAttr(s.title)} loading="lazy" />${live ? '</a>' : '</span>'}
-        <p class="itp-pic-name">${bi(s.title)}${live ? '' : ` <small class="itp-soon">${h(PT.soon)}</small>`}</p>
+        ${live ? `<a href="${sceneUrl(s)}" class="itp-pic-img">` : '<span class="itp-pic-img">'}<img src="${ROOT + (it.cover || s.cover)}" ${altAttr(t)} loading="lazy" />${live ? '</a>' : '</span>'}
+        <p class="itp-pic-name">${bi(t)}${live ? '' : ` <small class="itp-soon">${h(PT.soon)}</small>`}</p>
         <p class="itp-pic-meta">${h(it.year)} · ${h(PT.museumLabel)}：${m ? bi(m.name) : ''} · ${h(PT.licenseLabel)}：${h(it.license)}</p></div>`;
     }).join('');
     const vers = V.items.map(v => `<div class="itp-ver">
