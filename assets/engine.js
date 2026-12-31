@@ -433,7 +433,7 @@ function run(S, R, meta) {
   }
   const outlineMat = new THREE.LineBasicMaterial({ color: C.line });
   const outlines = [];
-  function outline(mesh) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30), outlineMat); mesh.add(l); outlines.push(l); return mesh; }
+  function outline(mesh) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30), outlineMat); l.userData.outline = true; mesh.add(l); outlines.push(l); return mesh; }
   function box(w, h, d, color, x, y, z, parent = scene, tex = 'wood') {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), paint(col(color), tex)); m.position.set(x, y, z); parent.add(outline(m)); return m;
   }
@@ -489,7 +489,8 @@ function run(S, R, meta) {
       m.userData.card = RM.wallCard ?? 'wall'; m.userData.isWall = true; scene.add(m);
       box(len, 0.03, 0.03, C.line, 0, -H / 2 + 0.015, 0.015, m);
     }
-    wall(BL.x, BL.z, BR.x, BR.z); wall(BR.x, BR.z, RF.x, RF.z); wall(RF.x, RF.z, L, FRONT); wall(L, FRONT, BL.x, BL.z);
+    if (!RM.openBack) wall(BL.x, BL.z, BR.x, BR.z);   // openBack：后墙不画（比如敞开的落地窗），由 objects 里的墙和窗洞代替
+    wall(BR.x, BR.z, RF.x, RF.z); wall(RF.x, RF.z, L, FRONT); wall(L, FRONT, BL.x, BL.z);
     for (const p of [BL, BR, RF, { x: L, z: FRONT }]) box(0.03, H, 0.03, C.line, p.x, H / 2, p.z);
   } else {
     const G = RM.ground;   // [x0, x1, z0, z1]
@@ -883,7 +884,7 @@ function run(S, R, meta) {
     varying vec3 vWorld; varying vec3 vNormal; varying vec2 vUv; uniform vec2 uRepeat;
     void main() { vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; vNormal = normalize(mat3(modelMatrix) * normal); vUv = uv * uRepeat; gl_Position = projectionMatrix * viewMatrix * w; }`;
   const projFrag = `
-    uniform sampler2D uPaint; uniform sampler2D uDepth; uniform sampler2D uMap;
+    uniform sampler2D uPaint; uniform highp sampler2D uDepth; uniform sampler2D uMap;   // highp：不写的话 Safari 读深度图精度太低，远处的东西贴不上原画
     uniform mat4 uProjVP; uniform vec3 uProjPos; uniform float uNear; uniform float uFar;
     uniform vec3 uBase; uniform float uWall; uniform float uViolet; uniform float uDouble; uniform float uAlpha; uniform float uEdge; uniform float uSky; uniform float uDawn; uniform vec3 uTint; uniform vec3 uLift; uniform sampler2D uPaintB; uniform float uMixB; uniform vec3 uSpotPos; uniform float uSpotR; uniform float uSpotDark; uniform float uSpotK; uniform vec3 uSpotUV; uniform float uSpotAsp; uniform float uWind; uniform float uTime;
     varying vec3 vWorld; varying vec3 vNormal; varying vec2 vUv;
@@ -956,7 +957,9 @@ function run(S, R, meta) {
     hidden.forEach((o, i) => o.visible = was[i]);
   }
   renderProjectorDepth();
+  let modeNow = 'flat';
   function setMode(m) {
+    modeNow = m;
     for (const o of solids) o.material = m === 'paint' ? o.userData.paintMat : o.userData.flatMat;
     for (const l of outlines) l.visible = m === 'flat';
     document.querySelectorAll('#modeSwitch button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
@@ -1723,7 +1726,7 @@ function run(S, R, meta) {
         if (m.userData.reveal && st && nRev > 1) a = Math.min(1, Math.max(0, (T.now * (1 + st * (nRev - 1)) - st * m.userData.revealIdx)));
         for (const mat of [m.material, m.userData.flatMat]) if (mat) { mat.opacity = a; mat.depthWrite = a > 0.95; }
         if (m.userData.paintMat) { m.userData.paintMat.uniforms.uAlpha.value = a; m.userData.paintMat.depthWrite = a > 0.95; }
-        m.visible = a > 0.01;
+        m.visible = a > 0.01 && !(m.userData.outline && modeNow === 'paint');   // 描边只在“简笔画”里显示，不然开关关掉后会留下细黑线
       }
       if (T.lines) { T.lines.material.opacity = T.now; T.lines.visible = T.now > 0.01; }
       for (const [sp] of T.labels) { sp.material.opacity = T.now; sp.visible = T.now > 0.01; }
